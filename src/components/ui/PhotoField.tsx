@@ -1,6 +1,6 @@
 import { useRef, type ChangeEvent } from 'react'
-import { Button } from '../../components/ui/Button'
-import { Icon } from '../../components/ui/Icon'
+import { Button } from './Button'
+import { Icon } from './Icon'
 
 export type PhotoState =
   | { kind: 'none' }
@@ -8,6 +8,10 @@ export type PhotoState =
   | { kind: 'new'; blob: Blob; previewUrl: string; ext: 'jpg' | 'webp' }
 
 type Props = {
+  /** Подпись поля: «Фото» / «Обложка» */
+  label?: string
+  /** alt превью: «Фото желания», «Обложка поездки» */
+  alt?: string
   photo: PhotoState
   /** signed URL для kind=existing */
   existingUrl: string | null
@@ -20,8 +24,8 @@ type Props = {
   onRemove: () => void
 }
 
-/** Фото желания: «Добавить фото» → превью с «Заменить» и удалением. */
-export function PhotoField({ photo, existingUrl, processing, uploading, disabled = false, onPick, onRemove }: Props) {
+/** Фото в форме (желание, обложка поездки, место): «Добавить фото» → превью с «Заменить» и удалением. */
+export function PhotoField({ label = 'Фото', alt = 'Фото', photo, existingUrl, processing, uploading, disabled = false, onPick, onRemove }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const pick = () => inputRef.current?.click()
@@ -39,7 +43,8 @@ export function PhotoField({ photo, existingUrl, processing, uploading, disabled
   return (
     <div className="field">
       <span className="field__label">
-        Фото<span className="opt"> · необязательно</span>
+        {label}
+        <span className="opt"> · необязательно</span>
       </span>
       <input ref={inputRef} className="file-input" type="file" accept="image/*" tabIndex={-1} aria-hidden="true" onChange={onChange} />
       {!hasPhoto && !processing ? (
@@ -51,7 +56,7 @@ export function PhotoField({ photo, existingUrl, processing, uploading, disabled
       ) : (
         <div className="upload-preview">
           {src ? (
-            <img src={src} alt="Фото желания" />
+            <img src={src} alt={alt} />
           ) : (
             <div className="photo photo--empty" aria-hidden="true">
               <Icon name="image" />

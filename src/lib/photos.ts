@@ -119,3 +119,11 @@ export async function removePhotos(paths: readonly (string | null | undefined)[]
     console.warn('[Cowishly] remove photos:', e)
   }
 }
+
+/**
+ * Удалить только свои файлы (первая папка = мой uid). Чужие Storage всё равно не даст удалить
+ * (политика delete — по owner_id); файл партнёра остаётся сиротой — известный P2.
+ */
+export async function removeOwnPhotos(uid: string, paths: readonly (string | null | undefined)[]): Promise<void> {
+  await removePhotos(paths.filter((p): p is string => typeof p === 'string' && p.startsWith(`${uid}/`)))
+}

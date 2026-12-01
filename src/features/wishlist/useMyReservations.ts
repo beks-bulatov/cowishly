@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchMyReservationItemIds } from './api'
-import type { ListStatus } from './useWishlist'
+import type { ListStatus } from '../../lib/useRealtimeQuery'
 
 export type MyReservationsState = {
   status: ListStatus

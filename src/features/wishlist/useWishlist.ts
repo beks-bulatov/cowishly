@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
-import type { RealtimePostgresChangesPayload } from '@supabase/supabase-js'
-import { supabase } from '../../lib/supabase'
+import { useCallback } from 'react'
+import { useRealtimeQuery, type ListStatus, type RowChange } from '../../lib/useRealtimeQuery'
 import { compareWishes, fetchWishes, type Wish } from './api'
 
-export type ListStatus = 'loading' | 'ready' | 'error'
 
 export type WishlistState = {
   status: ListStatus
@@ -14,8 +12,8 @@ export type WishlistState = {
   removeLocal: (id: string) => void
 }
 
-// Уникальный топик на каждую подписку: removeChannel асинхронный (см. ProfilesProvider).
-let channelSeq = 0
+const TABLES = ['wishlist_items'] as const
+const EMPTY: Wish[] = []
 
 function upsert(list: Wish[], w: Wish): Wish[] {
   const next = list.filter((x) => x.id !== w.id)
@@ -33,76 +31,32 @@ function isWishRow(v: unknown): v is Wish {
  * и так читают оба. Владельца проверяем в обработчике.
  */
 export function useWishlist(ownerId: string | null): WishlistState {
-  const [items, setItems] = useState<Wish[]>([])
-  const [status, setStatus] = useState<ListStatus>('loading')
-  const [attempt, setAttempt] = useState(0)
-
-  const reload = useCallback(() => {
-    setStatus('loading')
-    setAttempt((n) => n + 1)
-  }, [])
-
-  useEffect(() => {
-    if (!ownerId) return
-    let active = true
-    let loaded = false
-
-    /** silent: фоновое обновление — при ошибке не показываем экран ошибки поверх уже загруженного списка. */
-    const load = async (silent: boolean) => {
-      try {
-        const rows = await fetchWishes(ownerId)
-        if (!active) return
-        loaded = true
-        setItems(rows)
-        setStatus('ready')
-      } catch (e) {
-        if (!active) return
-        console.error('[Cowishly] wishlist:', e)
-        if (!silent || !loaded) setStatus('error')
+  const load = useCallback(() => fetchWishes(ownerId ?? ''), [ownerId])
+  const onChange = useCallback(
+    (change: RowChange) => {
+      if (change.eventType === 'DELETE') {
+        const id = (change.old as Partial<Wish>).id
+        return id ? (list: Wish[]) => list.filter((w) => w.id !== id) : null
       }
-    }
+      const row = change.new
+      if (!isWishRow(row)) return null
+      if (row.owner_id === ownerId) return (list: Wish[]) => upsert(list, row)
+      // Строка «ушла» к другому владельцу (теоретически) — убираем.
+      return (list: Wish[]) => (list.some((w) => w.id === row.id) ? list.filter((w) => w.id !== row.id) : list)
+    },
+    [ownerId],
+  )
 
-    void load(false)
+  const { status, data, reload, setData } = useRealtimeQuery<Wish[]>({
+    key: ownerId ? `wishlist:${ownerId}` : null,
+    tables: TABLES,
+    initial: EMPTY,
+    load,
+    onChange,
+  })
 
-    const onChange = (payload: RealtimePostgresChangesPayload<Wish>) => {
-      if (payload.eventType === 'DELETE') {
-        const id = (payload.old as Partial<Wish>).id
-        if (id) setItems((list) => list.filter((w) => w.id !== id))
-        return
-      }
-      const row = payload.new
-      if (!isWishRow(row)) return
-      if (row.owner_id === ownerId) setItems((list) => upsert(list, row))
-      else setItems((list) => (list.some((w) => w.id === row.id) ? list.filter((w) => w.id !== row.id) : list))
-    }
+  const upsertLocal = useCallback((w: Wish) => setData((list) => upsert(list, w)), [setData])
+  const removeLocal = useCallback((id: string) => setData((list) => list.filter((w) => w.id !== id)), [setData])
 
-    let subscribedOnce = false
-    const channel = supabase
-      .channel(`wishlist:${ownerId}:${++channelSeq}`)
-      .on<Wish>('postgres_changes', { event: '*', schema: 'public', table: 'wishlist_items' }, onChange)
-      .subscribe((state) => {
-        // Переподключение (iPhone усыпил вкладку) — догружаем пропущенные изменения.
-        if (state === 'SUBSCRIBED') {
-          if (subscribedOnce) void load(true)
-          subscribedOnce = true
-        }
-      })
-
-    // PWA вернулась на экран — сокет мог быть мёртв всё время в фоне.
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') void load(true)
-    }
-    document.addEventListener('visibilitychange', onVisible)
-
-    return () => {
-      active = false
-      document.removeEventListener('visibilitychange', onVisible)
-      void supabase.removeChannel(channel)
-    }
-  }, [ownerId, attempt])
-
-  const upsertLocal = useCallback((w: Wish) => setItems((list) => upsert(list, w)), [])
-  const removeLocal = useCallback((id: string) => setItems((list) => list.filter((w) => w.id !== id)), [])
-
-  return { status: ownerId ? status : 'loading', items, reload, upsertLocal, removeLocal }
+  return { status, items: data, reload, upsertLocal, removeLocal }
 }

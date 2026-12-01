@@ -7,6 +7,39 @@ export function formatDate(value: string | Date): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
 }
 
+/** «2027-03-12» (колонка date) → [год, месяц 0–11, день] без сдвига часового пояса. */
+function parseIsoDate(v: string): [number, number, number] | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v)
+  if (!m) return null
+  const y = Number(m[1])
+  const mo = Number(m[2]) - 1
+  const d = Number(m[3])
+  return mo >= 0 && mo < 12 && d >= 1 && d <= 31 ? [y, mo, d] : null
+}
+
+/** «12 мар 2027» для колонки date (без new Date: «2027-03-12» в UTC−X стал бы 11-м). */
+export function formatIsoDate(v: string): string {
+  const p = parseIsoDate(v)
+  return p ? `${p[2]} ${MONTHS[p[1]]} ${p[0]}` : ''
+}
+
+/**
+ * Диапазон дат поездки: «12–20 мар 2027», «28 фев – 3 мар 2027», «28 дек 2026 – 3 янв 2027»,
+ * «с 12 мар 2027», «до 20 мар 2027». Нет дат → «Без дат».
+ */
+export function formatDateRange(from: string | null | undefined, to: string | null | undefined): string {
+  const a = from ? parseIsoDate(from) : null
+  const b = to ? parseIsoDate(to) : null
+  if (!a && !b) return 'Без дат'
+  if (a && !b) return `с ${formatIsoDate(from!)}`
+  if (!a && b) return `до ${formatIsoDate(to!)}`
+  const [y1, m1, d1] = a!
+  const [y2, m2, d2] = b!
+  if (y1 === y2 && m1 === m2) return d1 === d2 ? `${d1} ${MONTHS[m1]} ${y1}` : `${d1}\u2013${d2} ${MONTHS[m1]} ${y1}`
+  if (y1 === y2) return `${d1} ${MONTHS[m1]} \u2013 ${d2} ${MONTHS[m2]} ${y2}`
+  return `${d1} ${MONTHS[m1]} ${y1} \u2013 ${d2} ${MONTHS[m2]} ${y2}`
+}
+
 /** plural(5, 'место', 'места', 'мест') → «5 мест» */
 export function plural(n: number, one: string, few: string, many: string): string {
   const m10 = n % 10

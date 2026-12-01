@@ -1,7 +1,7 @@
+import { isValidHttpUrl, normalizeUrl } from '../../lib/url'
 import type { WishPriority, WishStatus } from './api'
 
 export const TITLE_MAX = 200
-const URL_MAX = 2048
 const INT_MAX = 2_147_483_647
 
 export type WishFormValues = {
@@ -18,28 +18,6 @@ export type WishFormErrors = Partial<Record<'title' | 'url' | 'price', string>>
 export type WishFormData = { title: string; url: string | null; price_kzt: number | null }
 
 const SPACES = /[\s\u00a0\u202f]/g
-
-/** «kaspi.kz/shop» → «https://kaspi.kz/shop». Ссылку со схемой не трогаем. */
-export function normalizeUrl(raw: string): string {
-  const v = raw.trim()
-  if (!v) return ''
-  if (/^\/\//.test(v)) return `https:${v}`
-  if (/^[a-z][a-z\d+.-]*:\/\//i.test(v)) return v
-  // «kaspi.kz:8080» без схемы тоже сюда; «mailto:» и т.п. отсеет проверка ниже.
-  if (/^[a-z][a-z\d+.-]*:(?!\d)/i.test(v)) return v
-  return `https://${v}`
-}
-
-function isValidHttpUrl(v: string): boolean {
-  if (v.length > URL_MAX || /\s/.test(v)) return false
-  try {
-    const u = new URL(v)
-    if (u.protocol !== 'http:' && u.protocol !== 'https:') return false
-    return u.hostname.includes('.') && !u.hostname.startsWith('.') && !u.hostname.endsWith('.')
-  } catch {
-    return false
-  }
-}
 
 /** Цена в поле разрешает только цифры; если вставили «12 500,5» — оставляем как есть, ошибка при сохранении. */
 export function isDigitsInput(v: string): boolean {

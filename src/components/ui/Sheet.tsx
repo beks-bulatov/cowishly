@@ -5,8 +5,6 @@ type Props = {
   title: string
   onClose: () => void
   children: ReactNode
-  /** Необязательный закреплённый футер. Главное действие формы — в шапке (`right`), не в футере. */
-  footer?: ReactNode
   /** Главное действие в шапке справа («Добавить» / «Готово») */
   right?: ReactNode
   cancelText?: string
@@ -44,7 +42,7 @@ function useResetScrollOnBlur(active: boolean) {
 }
 
 /** Bottom sheet по макету: overlay, ручка, «Отмена · Заголовок», скролл тела, футер. */
-export function Sheet({ open, title, onClose, children, footer, right, cancelText = 'Отмена', busy = false, auto = false }: Props) {
+export function Sheet({ open, title, onClose, children, right, cancelText = 'Отмена', busy = false, auto = false }: Props) {
   const titleId = useId()
   const sheetRef = useRef<HTMLElement>(null)
   const [closing, setClosing] = useState(false)
@@ -139,7 +137,6 @@ export function Sheet({ open, title, onClose, children, footer, right, cancelTex
           </div>
         </div>
         <div className="sheet__body">{children}</div>
-        {footer && <div className="sheet__footer">{footer}</div>}
       </section>
     </>
   )

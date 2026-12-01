@@ -8,6 +8,7 @@ import { LoginScreen } from './screens/LoginScreen'
 import { ProfileScreen } from './screens/ProfileScreen'
 import { RegisterScreen } from './screens/RegisterScreen'
 import { TogetherScreen } from './screens/TogetherScreen'
+import { TripDetailScreen } from './screens/TripDetailScreen'
 import { TripsScreen } from './screens/TripsScreen'
 import { WishlistsScreen } from './screens/WishlistsScreen'
 
@@ -25,6 +26,7 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route path="/wishlists" element={<WishlistsScreen />} />
               <Route path="/trips" element={<TripsScreen />} />
+              <Route path="/trips/:id" element={<TripDetailScreen />} />
               <Route path="/together" element={<TogetherScreen />} />
               <Route path="/profile" element={<ProfileScreen />} />
             </Route>

@@ -91,14 +91,3 @@ export function compareWishes(a: Wish, b: Wish): number {
   if (a.priority !== b.priority) return b.priority - a.priority
   return a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0
 }
-
-export function errorCode(e: unknown): string | undefined {
-  return typeof e === 'object' && e !== null && 'code' in e && typeof e.code === 'string' ? e.code : undefined
-}
-
-export function isNetworkError(e: unknown): boolean {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return true
-  const msg = e instanceof Error ? e.message : typeof e === 'object' && e && 'message' in e ? String(e.message) : String(e)
-  // Safari: «Load failed», Chrome: «Failed to fetch», Firefox: «NetworkError…». Якоря — чтобы «upload failed» не считался сетью.
-  return /(^|:\s*)(load failed|failed to fetch|fetch failed)$|networkerror/i.test(msg.trim())
-}

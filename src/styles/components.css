@@ -110,7 +110,6 @@
     font-size: var(--fs-footnote); font-weight: 600; color: var(--color-text-2);
   }
   .choice--row { flex-direction: row; min-height: 52px; gap: 8px; font-size: var(--fs-subhead); }
-  .choice[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent-ink); }
   
   /* =====================================================================
      Бейджи, приоритет, звёзды, категории
@@ -215,7 +214,7 @@
   .hero__nav .icon-btn { background: rgba(255,255,255,0.88); color: var(--color-text); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .hero__text { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: 2; }
   .hero__country { font-size: var(--fs-subhead); font-weight: 600; opacity: 0.9; }
-  .hero__city { font-size: var(--fs-large-title); line-height: var(--lh-large-title); font-weight: 700; }
+  .hero__city { font-size: var(--fs-large-title); line-height: var(--lh-large-title); font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .hero__meta { display: flex; align-items: center; gap: var(--space-2); margin-top: 6px; font-size: var(--fs-subhead); font-weight: 500; flex-wrap: wrap; }
   .hero__meta .badge { color: var(--color-text); }
   
@@ -315,8 +314,8 @@
   .state__art--danger::after, .state__art--quiet::after { display: none; }
   .state__art--quiet { width: 88px; height: 88px; background: var(--color-surface-2); color: var(--color-text-3); }
   .state__art--quiet .icon { width: 36px; height: 36px; }
-  .state__title { font-size: var(--fs-title-3); line-height: var(--lh-title-3); font-weight: 600; }
-  .state__text { font-size: var(--fs-subhead); line-height: var(--lh-subhead); color: var(--color-text-2); max-width: 290px; }
+  .state__title { font-size: var(--fs-title-3); line-height: var(--lh-title-3); font-weight: 600; overflow-wrap: anywhere; }
+  .state__text { font-size: var(--fs-subhead); line-height: var(--lh-subhead); color: var(--color-text-2); max-width: 290px; overflow-wrap: anywhere; }
   .state .btn { margin-top: var(--space-3); }
   
   .sk { background: linear-gradient(90deg, var(--color-surface-3) 0%, #F6F0EA 50%, var(--color-surface-3) 100%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; border-radius: var(--radius-xs); }
@@ -343,7 +342,6 @@
   .sheet__title { font-size: var(--fs-headline); font-weight: 600; text-align: center; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sheet__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-5) calc(var(--safe-bottom) + var(--space-6)); scrollbar-width: none; }
   .sheet__body::-webkit-scrollbar { display: none; }
-  .sheet__footer { flex: none; padding: var(--space-3) var(--space-5) calc(var(--safe-bottom) + var(--space-2)); border-top: 0.5px solid var(--color-border); background: var(--color-surface); }
   
   .dialog-wrap { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: var(--space-6); }
   .dialog { width: 100%; max-width: 320px; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-raised); padding: var(--space-6) var(--space-5) var(--space-4); text-align: center; }
@@ -430,6 +428,48 @@
   @keyframes progress-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
   @media (prefers-reduced-motion: reduce) { .progress__bar--indeterminate i { animation: none; width: 100%; opacity: 0.5; } }
   .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  /* =====================================================================
+     Этап 5: поездки и места — дополнения к макету
+     ===================================================================== */
+  /* Деталь поездки: обложка от самого верха экрана, кнопки — ниже статус-бара. */
+  .screen--hero { padding-top: 0; }
+  .screen--hero .hero__nav { top: max(var(--safe-top), var(--space-2)); }
+  .hero__nav { pointer-events: none; z-index: 3; }
+  .hero__nav .icon-btn { pointer-events: auto; }
+  .hero--empty { background: var(--color-surface-3); }
+  .hero--empty::after { display: none; }
+  /* Обложка: фото или плейсхолдер-градиент на всю площадь .trip__cover / .hero */
+  .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .trip:active, .place:has(.card-hit:active) { transform: scale(0.99); }
+  .trip, .place { transition: transform 0.12s ease-out; }
+
+  /* Вся карточка места — кнопка «изменить»; пилюля ссылки поверх неё. */
+  .place { position: relative; }
+  .card-hit { position: absolute; inset: 0; border-radius: inherit; }
+  .card-hit:active { background: rgba(43, 36, 32, 0.04); }
+  .place .map-link { position: relative; z-index: 1; }
+  .place__title { min-width: 0; overflow-wrap: anywhere; }
+  .sk-stack { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+
+  /* Дата: кнопка-поле, поверх — прозрачный нативный input[type=date] (открывает picker iOS). */
+  .input--date { position: relative; gap: 4px; padding-right: var(--space-3); }
+  .input--date__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .input--date > .icon { color: var(--color-text-3); }
+  .date-native {
+    position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    opacity: 0; font-size: 17px; -webkit-appearance: none; appearance: none; background: transparent;
+  }
+  .date-native::-webkit-date-and-time-value { text-align: left; }
+  .date-clear { position: relative; z-index: 2; flex: none; width: 44px; height: 44px; margin-right: -10px; display: inline-flex; align-items: center; justify-content: center; color: var(--color-text-3); border-radius: var(--radius-full); }
+  .input--date:focus-within { background: var(--color-surface); border-color: var(--color-accent); box-shadow: 0 0 0 4px rgba(217, 95, 67, 0.14); }
+  .input--date.is-disabled { opacity: 0.6; }
+  .choice[aria-checked="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent-ink); }
+  .field.has-error .choice-grid .choice { border-color: rgba(200, 57, 47, 0.45); }
+
+  /* Action sheet: появление снизу */
+  .action-sheet { animation: sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  @media (prefers-reduced-motion: reduce) { .action-sheet { animation: none; } }
 
   .mt-2 { margin-top: var(--space-2); } .mt-3 { margin-top: var(--space-3); } .mt-4 { margin-top: var(--space-4); } .mt-6 { margin-top: var(--space-6); }
   .px-4 { padding-left: var(--space-4); padding-right: var(--space-4); }

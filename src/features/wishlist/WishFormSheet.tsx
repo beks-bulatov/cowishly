@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
 import { Icon } from '../../components/ui/Icon'
@@ -7,11 +7,13 @@ import { Sheet } from '../../components/ui/Sheet'
 import { TextField } from '../../components/ui/TextField'
 import { useToast } from '../../components/ui/useToast'
 import { formatDigits } from '../../lib/format'
-import { compressImage, ImageDecodeError, ImageTooLargeError } from '../../lib/images'
-import { newPhotoPath, removePhotos, uploadPhoto, useSignedUrls } from '../../lib/photos'
-import { createWish, deleteWish, isNetworkError, updateWish, type Wish, type WishPriority, type WishStatus } from './api'
-import { PhotoField, type PhotoState } from './PhotoField'
-import { isDigitsInput, normalizeUrl, validateWish, type WishFormErrors, type WishFormValues } from './validation'
+import { PhotoField } from '../../components/ui/PhotoField'
+import { isNetworkError, saveErrorText } from '../../lib/errors'
+import { removePhotos } from '../../lib/photos'
+import { normalizeUrl } from '../../lib/url'
+import { usePhotoDraft } from '../../lib/usePhotoDraft'
+import { createWish, deleteWish, updateWish, type Wish, type WishPriority, type WishStatus } from './api'
+import { isDigitsInput, validateWish, type WishFormErrors, type WishFormValues } from './validation'
 
 type Props = {
   uid: string
@@ -42,11 +44,6 @@ function initialValues(w: Wish | null): WishFormValues {
   }
 }
 
-function saveErrorText(e: unknown): string {
-  if (isNetworkError(e)) return 'Нет связи. Проверьте интернет и попробуйте ещё раз.'
-  return 'Не удалось сохранить. Попробуйте ещё раз.'
-}
-
 /** Форма желания в bottom sheet: создание и редактирование (+ удаление). */
 export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props) {
   const toast = useToast()
@@ -57,10 +54,9 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
 
   const [values, setValues] = useState<WishFormValues>(() => initialValues(wish))
   const [submitted, setSubmitted] = useState(false)
-  const [photo, setPhoto] = useState<PhotoState>(() => (wish?.photo_path ? { kind: 'existing', path: wish.photo_path } : { kind: 'none' }))
-  const [processing, setProcessing] = useState(false)
+  const photo = usePhotoDraft(wish?.photo_path ?? null)
+  const processing = photo.processing
   const [saving, setSaving] = useState(false)
-  const [uploading, setUploading] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
@@ -68,17 +64,6 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
   const urlRef = useRef<HTMLInputElement>(null)
   const priceRef = useRef<HTMLInputElement>(null)
   const priceCaret = useRef<number | null>(null)
-
-  const existingPath = photo.kind === 'existing' ? photo.path : null
-  const signed = useSignedUrls([existingPath])
-  const existingUrl = existingPath ? (signed[existingPath] ?? null) : null
-
-  // Освобождаем objectURL превью.
-  const previewUrl = photo.kind === 'new' ? photo.previewUrl : null
-  useEffect(() => {
-    if (!previewUrl) return
-    return () => URL.revokeObjectURL(previewUrl)
-  }, [previewUrl])
 
   const { errors: liveErrors } = validateWish(values)
   // Ошибки показываем только после первой попытки сохранить.
@@ -117,31 +102,6 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
     el.setSelectionRange(pos, pos)
   }, [values.price])
 
-  /* ---------- Фото ---------- */
-  const onPick = useCallback(
-    async (file: File) => {
-      setProcessing(true)
-      try {
-        const img = await compressImage(file)
-        setPhoto({ kind: 'new', blob: img.blob, ext: img.ext, previewUrl: URL.createObjectURL(img.blob) })
-      } catch (e) {
-        console.error('[Cowishly] compress:', e)
-        toast({
-          icon: 'alert',
-          text:
-            e instanceof ImageTooLargeError
-              ? 'Фото слишком большое. Выберите другое.'
-              : e instanceof ImageDecodeError
-                ? 'Не удалось открыть фото. Выберите JPEG, PNG или HEIC.'
-                : 'Не удалось обработать фото. Попробуйте ещё раз.',
-        })
-      } finally {
-        setProcessing(false)
-      }
-    },
-    [toast],
-  )
-
   /* ---------- Сохранение ---------- */
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -162,22 +122,10 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
     setSaving(true)
     let uploadedPath: string | null = null
     try {
-      let photoPath: string | null = photo.kind === 'existing' ? photo.path : null
-      if (photo.kind === 'new') {
-        setUploading(true)
-        const path = newPhotoPath(uid, 'wishlist', photo.ext)
-        try {
-          await uploadPhoto(path, photo.blob)
-        } catch (err) {
-          console.error('[Cowishly] upload:', err)
-          toast({ icon: 'alert', text: isNetworkError(err) ? 'Нет связи. Фото не загрузилось.' : 'Не удалось загрузить фото. Попробуйте ещё раз.' })
-          return
-        } finally {
-          setUploading(false)
-        }
-        uploadedPath = path
-        photoPath = path
-      }
+      const up = await photo.upload(uid, 'wishlist')
+      if (!up.ok) return
+      uploadedPath = up.uploaded
+      const photoPath = up.path
 
       const saved = isEdit
         ? await updateWish(wish.id, { ...data, photo_path: photoPath, priority: nextValues.priority, status: nextValues.status })
@@ -241,15 +189,7 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
         }
       >
         <form id={formId} className="form" noValidate onSubmit={(e) => void onSubmit(e)}>
-          <PhotoField
-            photo={photo}
-            existingUrl={existingUrl}
-            processing={processing}
-            uploading={uploading}
-            disabled={busy || processing}
-            onPick={(f) => void onPick(f)}
-            onRemove={() => setPhoto({ kind: 'none' })}
-          />
+          <PhotoField alt="Фото желания" {...photo.field} disabled={busy || processing} />
           <TextField
             ref={titleRef}
             label="Название"
