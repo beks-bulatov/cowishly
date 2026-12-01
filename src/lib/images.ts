@@ -72,17 +72,21 @@ function makeCanvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingCo
   return [canvas, ctx]
 }
 
+/** Область исходника, которую рисуем (для квадратной обрезки аватара). */
+type Rect = { x: number; y: number; w: number; h: number }
+
 /** Уменьшение «ступеньками» по 2× — заметно чище, чем одним drawImage с 4000 до 1600. */
-function resize(src: Source, targetW: number, targetH: number): HTMLCanvasElement {
+function resize(src: Source, targetW: number, targetH: number, crop?: Rect): HTMLCanvasElement {
   let image: CanvasImageSource = src.image
-  let w = src.width
-  let h = src.height
+  let { x, y, w, h } = crop ?? { x: 0, y: 0, w: src.width, h: src.height }
   while (w / 2 >= targetW && h / 2 >= targetH) {
     const nw = Math.round(w / 2)
     const nh = Math.round(h / 2)
     const [c, ctx] = makeCanvas(nw, nh)
-    ctx.drawImage(image, 0, 0, nw, nh)
+    ctx.drawImage(image, x, y, w, h, 0, 0, nw, nh)
     image = c
+    x = 0
+    y = 0
     w = nw
     h = nh
   }
@@ -90,7 +94,7 @@ function resize(src: Source, targetW: number, targetH: number): HTMLCanvasElemen
   // Прозрачный PNG → белый фон (в JPEG прозрачность стала бы чёрной).
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, targetW, targetH)
-  ctx.drawImage(image, 0, 0, targetW, targetH)
+  ctx.drawImage(image, x, y, w, h, 0, 0, targetW, targetH)
   return canvas
 }
 
@@ -157,6 +161,48 @@ export async function compressImage(file: Blob): Promise<CompressedImage> {
       side = Math.max(MIN_SIDE, Math.round(side * 0.8))
     }
 
+    if (best && best.blob.size <= HARD_LIMIT_BYTES) return best
+    throw new ImageTooLargeError()
+  } finally {
+    src.close()
+  }
+}
+
+export const AVATAR_SIDE = 512
+const AVATAR_TARGET_BYTES = 120 * 1024
+
+/**
+ * Аватар: квадратная обрезка по центру, сторона ≤ 512 px, качество снижается, пока файл > ~120 KB.
+ * Бросает ImageDecodeError и ImageTooLargeError (как compressImage).
+ */
+export async function compressAvatar(file: Blob): Promise<CompressedImage> {
+  const src = await decode(file)
+  try {
+    const useWebp = await canEncodeWebp()
+    const type = useWebp ? 'image/webp' : 'image/jpeg'
+    const sq = Math.min(src.width, src.height)
+    const crop: Rect = { x: Math.floor((src.width - sq) / 2), y: Math.floor((src.height - sq) / 2), w: sq, h: sq }
+    const side = Math.max(1, Math.min(AVATAR_SIDE, sq))
+    const canvas = resize(src, side, side, crop)
+    let best: CompressedImage | null = null
+    try {
+      for (const q of QUALITIES) {
+        const blob = await toBlob(canvas, type, q)
+        if (!blob) continue
+        const actual = blob.type === 'image/webp' ? 'image/webp' : blob.type === 'image/jpeg' ? 'image/jpeg' : null
+        if (!actual) {
+          if (type !== 'image/webp') throw new ImageDecodeError()
+          webpSupport = false
+          return compressAvatar(file)
+        }
+        const result: CompressedImage = { blob, type: actual, ext: actual === 'image/webp' ? 'webp' : 'jpg', width: side, height: side }
+        if (!best || blob.size < best.blob.size) best = result
+        if (blob.size <= AVATAR_TARGET_BYTES) return result
+      }
+    } finally {
+      canvas.width = 0
+      canvas.height = 0
+    }
     if (best && best.blob.size <= HARD_LIMIT_BYTES) return best
     throw new ImageTooLargeError()
   } finally {

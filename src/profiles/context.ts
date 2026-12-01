@@ -15,6 +15,10 @@ export type ProfilesState = {
   partner: Profile | null
   toneOf: (id: string | null | undefined) => AvatarTone
   reload: () => void
+  /** Профиль по id (автор плана и т.п.); null — нет такого (удалён) */
+  byId: (id: string | null | undefined) => Profile | null
+  /** Своё изменение (имя, аватар) — сразу на экране, не дожидаясь Realtime */
+  applyLocal: (p: Profile) => void
 }
 
 export const ProfilesContext = createContext<ProfilesState | null>(null)

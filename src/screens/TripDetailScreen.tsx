@@ -45,31 +45,34 @@ function Hero({ trip, coverUrl, placeCount, onBack, onMore }: HeroProps) {
   const st = trip ? TRIP_STATUS[tripStatusOf(trip)] : null
   const hasDates = Boolean(trip?.date_from || trip?.date_to)
   return (
-    <div className={`hero${trip ? '' : ' hero--empty'}`}>
-      {trip && <CoverArt id={trip.id} url={coverUrl} />}
+    <>
+      {/* Кнопки — вне .hero: закреплены относительно .app и не уезжают под статус-бар при прокрутке (см. CSS). */}
       <div className="hero__nav">
         <IconButton icon="chevron-left" iconSize={24} label="Назад к поездкам" onClick={onBack} />
         {onMore && <IconButton icon="more" iconSize={24} label="Действия с поездкой" onClick={onMore} />}
       </div>
-      {trip && st && (
-        <div className="hero__text">
-          <div className="hero__country">{trip.country}</div>
-          <h1 className="hero__city">{trip.city}</h1>
-          <div className="hero__meta">
-            <Badge kind={st.badge} onImage>
-              {st.label}
-            </Badge>
-            {hasDates && (
-              <>
-                <span>{formatDateRange(trip.date_from, trip.date_to)}</span>
-                <span aria-hidden="true">·</span>
-              </>
-            )}
-            {placeCount != null && <span>{placesText(placeCount)}</span>}
+      <div className={`hero${trip ? '' : ' hero--empty'}`}>
+        {trip && <CoverArt id={trip.id} url={coverUrl} />}
+        {trip && st && (
+          <div className="hero__text">
+            <div className="hero__country">{trip.country}</div>
+            <h1 className="hero__city">{trip.city}</h1>
+            <div className="hero__meta">
+              <Badge kind={st.badge} onImage>
+                {st.label}
+              </Badge>
+              {hasDates && (
+                <>
+                  <span>{formatDateRange(trip.date_from, trip.date_to)}</span>
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
+              {placeCount != null && <span>{placesText(placeCount)}</span>}
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </>
   )
 }
 

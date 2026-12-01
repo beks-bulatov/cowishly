@@ -1,0 +1,49 @@
+name: Supabase keep-alive
+
+# Бесплатный Supabase ставит проект на паузу после 7 дней без активности.
+# Раз в 3 дня дёргаем RPC public.keepalive() (возвращает 1, таблиц не читает) с публичным
+# publishable/anon key — этого достаточно, чтобы проект считался активным.
+# Минуты — не :00, чтобы не попадать в пиковую очередь планировщика GitHub.
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+# Коду репозитория доступ не нужен вовсе.
+permissions: {}
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase
+        env:
+          # Публичные значения из Variables (как в deploy.yml). Через env, а не ${{ }} в скрипте:
+          # так значения не подставляются в текст шага и не попадают в лог.
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Не заданы Variables VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY"
+            exit 1
+          fi
+          # Без set -x: ключ не печатаем.
+          if ! body=$(curl -sS --fail-with-body --max-time 30 \
+                --retry 3 --retry-all-errors --retry-delay 15 \
+                -X POST "${SUPABASE_URL%/}/rest/v1/rpc/keepalive" \
+                -H "apikey: ${SUPABASE_ANON_KEY}" \
+                -H "Content-Type: application/json" \
+                -d '{}'); then
+            echo "::error::keepalive: запрос не удался. Ответ: ${body}"
+            exit 1
+          fi
+          if [ "$(printf '%s' "$body" | tr -d '[:space:]')" != "1" ]; then
+            echo "::error::keepalive: неожиданный ответ: ${body}"
+            exit 1
+          fi
+          echo "Supabase ответил: ${body}"

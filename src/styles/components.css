@@ -243,6 +243,20 @@
   .bucket__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; gap: var(--space-2); }
   .author { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-footnote); color: var(--color-text-2); }
   .bucket--done .bucket__title { color: var(--color-text-2); }
+  /* Этап 6: заметка — 2 строки; вся карточка — кнопка «изменить», кружок поверх неё. */
+  .bucket { position: relative; }
+  .bucket .check { position: relative; z-index: 1; }
+  .bucket .check:disabled { cursor: default; }
+  .bucket__title { overflow-wrap: anywhere; }
+  .bucket__note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .bucket__foot .cat { flex: none; }
+  .author { min-width: 0; }
+  .author__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bucket:has(.card-hit:active) { transform: scale(0.99); }
+  .bucket { transition: transform 0.12s ease-out; }
+  .avatar-progress .spinner { width: 28px; height: 28px; border-width: 3px; }
+  .avatar-edit__btn:disabled { opacity: 0.45; cursor: default; }
+  .avatar__img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
   
   /* Сгруппированный список (профиль) */
   .group { margin: 0 var(--space-4); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
@@ -434,9 +448,14 @@
      ===================================================================== */
   /* Деталь поездки: обложка от самого верха экрана, кнопки — ниже статус-бара. */
   .screen--hero { padding-top: 0; }
-  .screen--hero .hero__nav { top: max(var(--safe-top), var(--space-2)); }
-  .hero__nav { pointer-events: none; z-index: 3; }
-  .hero__nav .icon-btn { pointer-events: auto; }
+  /*
+   * Кнопки «‹» и «…» — НЕ внутри .hero, а прямо в <main>: у main нет position, поэтому их блок —
+   * .app (как у FAB). Они не прокручиваются вместе с обложкой и не уезжают под часы/батарею
+   * (раньше при прокрутке и «резинке» iOS обложка с кнопками заезжала под статус-бар).
+   * Отступ сверху — safe-area + 8 px, чтобы круги не касались статус-бара (Dynamic Island).
+   */
+  .hero__nav { top: calc(var(--safe-top) + var(--space-2)); pointer-events: none; z-index: 3; }
+  .hero__nav .icon-btn { pointer-events: auto; box-shadow: var(--shadow-raised); }
   .hero--empty { background: var(--color-surface-3); }
   .hero--empty::after { display: none; }
   /* Обложка: фото или плейсхолдер-градиент на всю площадь .trip__cover / .hero */

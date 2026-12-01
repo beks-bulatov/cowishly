@@ -56,6 +56,10 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
     }
   }, [userId, attempt])
 
+  const applyLocal = useCallback((p: Profile) => {
+    setProfiles((list) => (list.some((x) => x.id === p.id) ? list.map((x) => (x.id === p.id ? p : x)) : [...list, p]))
+  }, [])
+
   const value = useMemo<ProfilesState>(() => {
     const me = profiles.find((p) => p.id === userId) ?? null
     const partner = profiles.find((p) => p.id !== userId) ?? null
@@ -66,8 +70,10 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
       partner,
       toneOf: (id) => (id && id === firstId ? 'accent' : 'sage'),
       reload,
+      byId: (id) => (id ? (profiles.find((p) => p.id === id) ?? null) : null),
+      applyLocal,
     }
-  }, [profiles, status, userId, reload])
+  }, [profiles, status, userId, reload, applyLocal])
 
   return <ProfilesContext.Provider value={value}>{children}</ProfilesContext.Provider>
 }
