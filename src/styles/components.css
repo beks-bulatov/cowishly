@@ -328,11 +328,14 @@
      ===================================================================== */
   .scrim { position: absolute; inset: 0; background: var(--color-overlay); z-index: 50; }
   .sheet {
-    position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--safe-top) + 11px); z-index: 60;
+    position: absolute; left: 0; right: 0; z-index: 60;
+    /* Вписываемся в видимую область (visual viewport): с клавиатурой iOS футер остаётся над ней. Без JS: весь экран. */
+    top: calc(var(--vv-top, 0px) + var(--safe-top) + 11px);
+    height: calc(var(--vv-h, 100dvh) - var(--safe-top) - 11px);
     background: var(--color-surface); border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-sheet);
     display: flex; flex-direction: column;
   }
-  .sheet--auto { top: auto; }
+  .sheet--auto { top: auto; height: auto; bottom: 0; max-height: calc(var(--vv-h, 100dvh) - var(--safe-top) - 11px); }
   .sheet__grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--color-border-strong); margin: 6px auto 0; flex: none; }
   .sheet__header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 2px var(--space-2) 0; min-height: 48px; flex: none; }
   .sheet__header .text-btn:first-child { justify-self: start; }

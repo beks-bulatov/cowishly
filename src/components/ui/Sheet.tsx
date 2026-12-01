@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 
 type Props = {
@@ -19,29 +20,37 @@ type Props = {
 const CLOSE_MS = 220
 const SWIPE_CLOSE_PX = 110
 
+type Viewport = { top: number; height: number; keyboard: boolean }
+
 /**
- * Высота экранной клавиатуры iOS. В standalone-PWA 100dvh не уменьшается при открытии клавиатуры,
- * поэтому поднимаем шит на (низ layout viewport − низ visual viewport).
+ * Видимая область экрана (visual viewport). На iOS клавиатура уменьшает только её, а layout viewport
+ * и 100dvh в standalone-PWA могут не меняться (а на новых iOS меняется и innerHeight), поэтому
+ * разница innerHeight − visualViewport ненадёжна. Шит вписываем прямо в visual viewport:
+ * top = pageTop (сколько iOS прокрутил страницу), height = высота видимой области.
+ * Так футер с главной кнопкой всегда над клавиатурой.
  */
-function useKeyboardInset(active: boolean): number {
-  const [inset, setInset] = useState(0)
+function useVisualViewport(active: boolean): Viewport | null {
+  const [vp, setVp] = useState<Viewport | null>(null)
   useEffect(() => {
     const vv = window.visualViewport
     if (!active || !vv) return
+    let maxHeight = vv.height
     const update = () => {
-      const bottom = window.innerHeight - (vv.height + vv.offsetTop)
-      setInset(bottom > 60 ? Math.round(bottom) : 0)
+      maxHeight = Math.max(maxHeight, vv.height)
+      setVp({ top: Math.round(vv.pageTop), height: Math.round(vv.height), keyboard: maxHeight - vv.height > 60 })
     }
     update()
     vv.addEventListener('resize', update)
     vv.addEventListener('scroll', update)
+    window.addEventListener('scroll', update)
     return () => {
       vv.removeEventListener('resize', update)
       vv.removeEventListener('scroll', update)
-      setInset(0)
+      window.removeEventListener('scroll', update)
+      setVp(null)
     }
   }, [active])
-  return inset
+  return vp
 }
 
 /** Bottom sheet по макету: overlay, ручка, «Отмена · Заголовок», скролл тела, футер. */
@@ -51,7 +60,8 @@ export function Sheet({ open, title, onClose, children, footer, right, cancelTex
   const [closing, setClosing] = useState(false)
   const [drag, setDrag] = useState(0)
   const dragStart = useRef<{ y: number; id: number; moved: boolean } | null>(null)
-  const kb = useKeyboardInset(open)
+  const vp = useVisualViewport(open)
+  const kb = vp?.keyboard ?? false
 
   const requestClose = useCallback(() => {
     if (busy || closing) return
@@ -103,7 +113,7 @@ export function Sheet({ open, title, onClose, children, footer, right, cancelTex
 
   if (!open) return null
 
-  const cls = ['sheet', auto ? 'sheet--auto' : '', closing ? 'is-closing' : '', drag > 0 ? 'is-dragging' : '', kb > 0 ? 'has-keyboard' : '']
+  const cls = ['sheet', auto ? 'sheet--auto' : '', closing ? 'is-closing' : '', drag > 0 ? 'is-dragging' : '', kb ? 'has-keyboard' : '']
     .filter(Boolean)
     .join(' ')
 
@@ -118,7 +128,7 @@ export function Sheet({ open, title, onClose, children, footer, right, cancelTex
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{
-          bottom: kb || undefined,
+          ...(vp ? ({ '--vv-top': `${vp.top}px`, '--vv-h': `${vp.height}px` } as React.CSSProperties) : null),
           transform: drag > 0 && !closing ? `translateY(${drag}px)` : undefined,
         }}
       >
