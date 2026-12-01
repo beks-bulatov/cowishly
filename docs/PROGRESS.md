@@ -21,7 +21,7 @@
 
 ## Дальше (Этап 0)
 - [x] Установлены: brew 7.0.18, node 26.13.1, npm 11.20.0, gh 2.106.0, supabase 3.4.0
-- [ ] `gh auth login` не выполнен (нужен до Этапа 3)
+- [x] `gh auth login`: beks-bulatov, scopes repo + workflow (до этого чинили права на ~/.config, папка принадлежала root)
 - [x] git identity: `beks-bulatov` / noreply email (локально в репо)
 - [x] Агенты (5) и скиллы (4) созданы
 - [x] Первый коммит
