@@ -13,7 +13,7 @@
 <header class="doc-header">
   <a class="doc-header__back" href="index.html"><svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-left"/></svg>Все экраны</a>
   <h1>Форма желания</h1>
-  <p>Bottom sheet поверх списка. Обязательное поле одно — название. Кнопка «Добавить/Сохранить» закреплена внизу и не прячется под клавиатурой. Ошибки показываются после нажатия «Добавить». Удаление — только с подтверждением.</p>
+  <p>Bottom sheet поверх списка. Обязательное поле одно — название. Главное действие — в шапке справа: «Добавить» (новое) / «Готово» (редактирование); футера с большой кнопкой нет — так кнопку не обрезает и не прячет клавиатура. Во время сохранения — «Добавляем…» / «Сохраняем…», «Отмена» неактивна. Ошибки показываются после нажатия «Добавить». Удаление — только с подтверждением.</p>
 </header>
 <div class="gallery"><figure class="shot"><figcaption class="shot__label">Новое желание — пустая форма</figcaption><div class="phone">
 <div class="statusbar"><span>9:41</span><span class="statusbar__icons" aria-hidden="true">
@@ -56,7 +56,7 @@
 <div class="scrim"></div>
 <section class="sheet" role="dialog" aria-modal="true" aria-label="Новое желание">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><span></span></div>
+<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><button class="text-btn text-btn--bold">Добавить</button></div>
 <div class="sheet__body"><div class="form">
 <div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><button class="upload"><svg class="icon " aria-hidden="true"><use href="#i-image-plus"/></svg>Добавить фото<small>JPEG или HEIC, сожмём до 200 КБ</small></button></div>
 <div class="field"><label class="field__label" for="f26">Название <span class="req">*</span></label><input class="input" type="text" id="f26" placeholder="Например, AirPods Pro 2"></div>
@@ -66,7 +66,6 @@
 <div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
 
 </div></div>
-<div class="sheet__footer"><button class="btn btn--primary btn--block">Добавить</button></div>
 </section>
 <div class="home-indicator" aria-hidden="true"></div>
 </div></figure>
@@ -111,7 +110,7 @@
 <div class="scrim"></div>
 <section class="sheet" role="dialog" aria-modal="true" aria-label="Новое желание">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><span></span></div>
+<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><button class="text-btn text-btn--bold">Добавить</button></div>
 <div class="sheet__body"><div class="form">
 <div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><div class="upload-preview"><div class="photo " style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="progress">Загружаем фото… 64%<div class="progress__bar"><i style="width:64%"></i></div></div></div></div>
 <div class="field"><label class="field__label" for="f29">Название <span class="req">*</span></label><input class="input" type="text" id="f29" placeholder="Например, AirPods Pro 2" value="AirPods Pro 2"></div>
@@ -121,7 +120,6 @@
 <div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
 
 </div></div>
-<div class="sheet__footer"><button class="btn btn--primary btn--block">Добавить</button></div>
 </section>
 <div class="home-indicator" aria-hidden="true"></div>
 </div></figure>
@@ -166,7 +164,7 @@
 <div class="scrim"></div>
 <section class="sheet" role="dialog" aria-modal="true" aria-label="Желание">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Желание</h2><span></span></div>
+<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Желание</h2><button class="text-btn text-btn--bold">Готово</button></div>
 <div class="sheet__body"><div class="form">
 <div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><div class="upload-preview"><div class="photo " style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="upload-preview__actions"><button class="btn btn--sm"><svg class="icon icon--18" aria-hidden="true"><use href="#i-camera"/></svg>Заменить</button><button class="btn btn--sm" aria-label="Удалить фото"><svg class="icon icon--18" aria-hidden="true"><use href="#i-trash"/></svg></button></div></div></div>
 <div class="field"><label class="field__label" for="f32">Название <span class="req">*</span></label><input class="input" type="text" id="f32" placeholder="Например, AirPods Pro 2" value="AirPods Pro 2"></div>
@@ -176,7 +174,6 @@
 <div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
 <button class="btn btn--danger btn--block mt-2"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"/></svg>Удалить желание</button>
 </div></div>
-<div class="sheet__footer"><button class="btn btn--primary btn--block">Сохранить</button></div>
 </section>
 <div class="home-indicator" aria-hidden="true"></div>
 </div></figure>
@@ -221,7 +218,7 @@
 <div class="scrim"></div>
 <section class="sheet" role="dialog" aria-modal="true" aria-label="Желание">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Желание</h2><span></span></div>
+<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Желание</h2><button class="text-btn text-btn--bold">Готово</button></div>
 <div class="sheet__body" style="overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end"><div class="form" style="flex:none">
 <div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><div class="upload-preview"><div class="photo " style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="upload-preview__actions"><button class="btn btn--sm"><svg class="icon icon--18" aria-hidden="true"><use href="#i-camera"/></svg>Заменить</button><button class="btn btn--sm" aria-label="Удалить фото"><svg class="icon icon--18" aria-hidden="true"><use href="#i-trash"/></svg></button></div></div></div>
 <div class="field"><label class="field__label" for="f35">Название <span class="req">*</span></label><input class="input" type="text" id="f35" placeholder="Например, AirPods Pro 2" value="AirPods Pro 2"></div>
@@ -231,7 +228,6 @@
 <div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
 <button class="btn btn--danger btn--block mt-2"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"/></svg>Удалить желание</button>
 </div></div>
-<div class="sheet__footer"><button class="btn btn--primary btn--block">Сохранить</button></div>
 </section>
 <div class="home-indicator" aria-hidden="true"></div>
 </div></figure>
@@ -276,7 +272,7 @@
 <div class="scrim"></div>
 <section class="sheet" role="dialog" aria-modal="true" aria-label="Новое желание">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><span></span></div>
+<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><button class="text-btn text-btn--bold">Добавить</button></div>
 <div class="sheet__body"><div class="form">
 <div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><button class="upload"><svg class="icon " aria-hidden="true"><use href="#i-image-plus"/></svg>Добавить фото<small>JPEG или HEIC, сожмём до 200 КБ</small></button></div>
 <div class="field has-error"><label class="field__label" for="f38">Название <span class="req">*</span></label><input class="input" type="text" id="f38" placeholder="Например, AirPods Pro 2" aria-invalid="true"><p class="field__error"><svg class="icon " aria-hidden="true"><use href="#i-alert"/></svg>Добавьте название</p></div>
@@ -286,7 +282,114 @@
 <div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
 
 </div></div>
-<div class="sheet__footer"><button class="btn btn--primary btn--block">Добавить</button></div>
+</section>
+<div class="home-indicator" aria-hidden="true"></div>
+</div></figure>
+<figure class="shot"><figcaption class="shot__label">Новое желание — сохраняем<small>После «Добавить»: кнопка «Добавляем…», обе кнопки шапки неактивны</small></figcaption><div class="phone">
+<div class="statusbar"><span>9:41</span><span class="statusbar__icons" aria-hidden="true">
+<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+<svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c-.5 0-.9.2-1.3.5L8 11.6l1.3-1.7c-.4-.3-.8-.5-1.3-.5Z"/></svg>
+<svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="1.8"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".5"/></svg>
+</span></div>
+<main class="screen"><header class="large-header"><div><h1 class="large-header__title">Вишлисты</h1></div></header><div class="segment" role="group" aria-label="Чей список"><button class="segment__btn" aria-pressed="true">Мой</button><button class="segment__btn" aria-pressed="false">Анель</button></div>
+<div class="section-label">Хочу <span class="section-label__count">5</span></div>
+<div class="list"><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="wish__body"><h3 class="wish__title">AirPods Pro 2</h3><div><span class="wish__price">129 990 ₸</span> <span class="wish__domain">· kaspi.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: высокий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на kaspi.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#5B6472 0%,#2F3540 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-tablet"/></svg></div><div class="wish__body"><h3 class="wish__title">Kindle Paperwhite 16 ГБ</h3><div><span class="wish__price">74 990 ₸</span> <span class="wish__domain">· kaspi.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: средний"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на kaspi.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#F3D9B8 0%,#D9A877 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-shoe"/></svg></div><div class="wish__body"><h3 class="wish__title">Кроссовки New Balance 990v6, 44 размер</h3><div><span class="wish__price">89 000 ₸</span> <span class="wish__domain">· lamoda.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: средний"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на lamoda.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#CFE2D6 0%,#7FA88F 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-book"/></svg></div><div class="wish__body"><h3 class="wish__title">Книга «Атомные привычки»</h3><div><span class="wish__price">6 500 ₸</span> <span class="wish__domain">· meloman.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: низкий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на meloman.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo photo--empty wish__photo" role="img" aria-label="Без фото"><svg class="icon " aria-hidden="true"><use href="#i-image"/></svg></div><div class="wish__body"><h3 class="wish__title">Большой зонт-трость</h3><div class="wish__price--none">Цена не указана</div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: низкий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+
+
+</article></div>
+<div class="section-label">Уже получил <span class="section-label__count">1</span></div>
+<div class="list"><article class="card wish wish--received">
+<div class="wish__row"><div class="photo wish__photo photo--muted" style="background:linear-gradient(135deg,#BFE3DE 0%,#4E9A92 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-cup"/></svg></div><div class="wish__body"><h3 class="wish__title">Термокружка Stanley 473 мл</h3><div><span class="wish__price">18 990 ₸</span> <span class="wish__domain">· kaspi.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: низкий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="badge badge--done">Получил</span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на kaspi.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article></div></main>
+
+
+<nav class="tabbar" aria-label="Разделы"><a class="tabbar__item" href="wishlist.html" aria-current="page"><svg class="icon " aria-hidden="true"><use href="#i-gift"/></svg><span>Вишлисты</span></a><a class="tabbar__item" href="trips.html"><svg class="icon " aria-hidden="true"><use href="#i-plane"/></svg><span>Поездки</span></a><a class="tabbar__item" href="together.html"><svg class="icon " aria-hidden="true"><use href="#i-heart"/></svg><span>Вместе</span></a><a class="tabbar__item" href="profile.html"><svg class="icon " aria-hidden="true"><use href="#i-user"/></svg><span>Профиль</span></a></nav>
+<div class="scrim"></div>
+<section class="sheet" role="dialog" aria-modal="true" aria-label="Новое желание">
+<div class="sheet__grabber" aria-hidden="true"></div>
+<div class="sheet__header"><button class="text-btn" disabled>Отмена</button><h2 class="sheet__title">Новое желание</h2><button class="text-btn text-btn--bold" disabled aria-busy="true">Добавляем…</button></div>
+<div class="sheet__body"><div class="form">
+<div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><div class="upload-preview"><div class="photo " style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="upload-preview__actions"><button class="btn btn--sm"><svg class="icon icon--18" aria-hidden="true"><use href="#i-camera"/></svg>Заменить</button><button class="btn btn--sm" aria-label="Удалить фото"><svg class="icon icon--18" aria-hidden="true"><use href="#i-trash"/></svg></button></div></div></div>
+<div class="field"><label class="field__label" for="f41">Название <span class="req">*</span></label><input class="input" type="text" id="f41" placeholder="Например, AirPods Pro 2" value="AirPods Pro 2"></div>
+<div class="field"><label class="field__label" for="f42">Ссылка <span class="opt">· необязательно</span></label><input class="input" type="url" id="f42" placeholder="https://" value="https://kaspi.kz/shop/p/apple-airpods-pro-2…" inputmode="url"></div>
+<div class="field"><label class="field__label" for="f43">Цена <span class="opt">· необязательно</span></label><div class="input-wrap"><input class="input" type="text" id="f43" placeholder="0" value="129 990" inputmode="numeric"><span class="input-wrap__suffix">₸</span></div></div>
+<div class="field"><span class="field__label">Приоритет</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Низкий</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Средний</button><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Высокий</button></div></div>
+<div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
+
+</div></div>
+</section>
+<div class="home-indicator" aria-hidden="true"></div>
+</div></figure>
+<figure class="shot"><figcaption class="shot__label">Редактирование — сохраняем<small>После «Готово»: «Сохраняем…»</small></figcaption><div class="phone">
+<div class="statusbar"><span>9:41</span><span class="statusbar__icons" aria-hidden="true">
+<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+<svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c-.5 0-.9.2-1.3.5L8 11.6l1.3-1.7c-.4-.3-.8-.5-1.3-.5Z"/></svg>
+<svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="1.8"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".5"/></svg>
+</span></div>
+<main class="screen"><header class="large-header"><div><h1 class="large-header__title">Вишлисты</h1></div></header><div class="segment" role="group" aria-label="Чей список"><button class="segment__btn" aria-pressed="true">Мой</button><button class="segment__btn" aria-pressed="false">Анель</button></div>
+<div class="section-label">Хочу <span class="section-label__count">5</span></div>
+<div class="list"><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="wish__body"><h3 class="wish__title">AirPods Pro 2</h3><div><span class="wish__price">129 990 ₸</span> <span class="wish__domain">· kaspi.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: высокий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на kaspi.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#5B6472 0%,#2F3540 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-tablet"/></svg></div><div class="wish__body"><h3 class="wish__title">Kindle Paperwhite 16 ГБ</h3><div><span class="wish__price">74 990 ₸</span> <span class="wish__domain">· kaspi.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: средний"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на kaspi.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#F3D9B8 0%,#D9A877 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-shoe"/></svg></div><div class="wish__body"><h3 class="wish__title">Кроссовки New Balance 990v6, 44 размер</h3><div><span class="wish__price">89 000 ₸</span> <span class="wish__domain">· lamoda.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: средний"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на lamoda.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo wish__photo" style="background:linear-gradient(135deg,#CFE2D6 0%,#7FA88F 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-book"/></svg></div><div class="wish__body"><h3 class="wish__title">Книга «Атомные привычки»</h3><div><span class="wish__price">6 500 ₸</span> <span class="wish__domain">· meloman.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: низкий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на meloman.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article><article class="card wish">
+<div class="wish__row"><div class="photo photo--empty wish__photo" role="img" aria-label="Без фото"><svg class="icon " aria-hidden="true"><use href="#i-image"/></svg></div><div class="wish__body"><h3 class="wish__title">Большой зонт-трость</h3><div class="wish__price--none">Цена не указана</div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: низкий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span></div></div></div>
+
+
+</article></div>
+<div class="section-label">Уже получил <span class="section-label__count">1</span></div>
+<div class="list"><article class="card wish wish--received">
+<div class="wish__row"><div class="photo wish__photo photo--muted" style="background:linear-gradient(135deg,#BFE3DE 0%,#4E9A92 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-cup"/></svg></div><div class="wish__body"><h3 class="wish__title">Термокружка Stanley 473 мл</h3><div><span class="wish__price">18 990 ₸</span> <span class="wish__domain">· kaspi.kz</span></div><div class="wish__meta"><span class="priority" role="img" aria-label="Приоритет: низкий"><svg class="icon is-on" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="icon is-off" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="badge badge--done">Получил</span></div></div></div>
+<a class="icon-btn wish__link" href="#" aria-label="Открыть ссылку на kaspi.kz"><svg class="icon icon--20" aria-hidden="true"><use href="#i-external"/></svg></a>
+
+</article></div></main>
+
+
+<nav class="tabbar" aria-label="Разделы"><a class="tabbar__item" href="wishlist.html" aria-current="page"><svg class="icon " aria-hidden="true"><use href="#i-gift"/></svg><span>Вишлисты</span></a><a class="tabbar__item" href="trips.html"><svg class="icon " aria-hidden="true"><use href="#i-plane"/></svg><span>Поездки</span></a><a class="tabbar__item" href="together.html"><svg class="icon " aria-hidden="true"><use href="#i-heart"/></svg><span>Вместе</span></a><a class="tabbar__item" href="profile.html"><svg class="icon " aria-hidden="true"><use href="#i-user"/></svg><span>Профиль</span></a></nav>
+<div class="scrim"></div>
+<section class="sheet" role="dialog" aria-modal="true" aria-label="Желание">
+<div class="sheet__grabber" aria-hidden="true"></div>
+<div class="sheet__header"><button class="text-btn" disabled>Отмена</button><h2 class="sheet__title">Желание</h2><button class="text-btn text-btn--bold" disabled aria-busy="true">Сохраняем…</button></div>
+<div class="sheet__body"><div class="form">
+<div class="field"><span class="field__label">Фото <span class="opt">· необязательно</span></span><div class="upload-preview"><div class="photo " style="background:linear-gradient(135deg,#E9E6E2 0%,#C9C3BC 100%)" role="img" aria-label="Фото"><svg class="icon " aria-hidden="true"><use href="#i-headphones"/></svg></div><div class="upload-preview__actions"><button class="btn btn--sm"><svg class="icon icon--18" aria-hidden="true"><use href="#i-camera"/></svg>Заменить</button><button class="btn btn--sm" aria-label="Удалить фото"><svg class="icon icon--18" aria-hidden="true"><use href="#i-trash"/></svg></button></div></div></div>
+<div class="field"><label class="field__label" for="f44">Название <span class="req">*</span></label><input class="input" type="text" id="f44" placeholder="Например, AirPods Pro 2" value="AirPods Pro 2"></div>
+<div class="field"><label class="field__label" for="f45">Ссылка <span class="opt">· необязательно</span></label><input class="input" type="url" id="f45" placeholder="https://" value="https://kaspi.kz/shop/p/apple-airpods-pro-2…" inputmode="url"></div>
+<div class="field"><label class="field__label" for="f46">Цена <span class="opt">· необязательно</span></label><div class="input-wrap"><input class="input" type="text" id="f46" placeholder="0" value="129 990" inputmode="numeric"><span class="input-wrap__suffix">₸</span></div></div>
+<div class="field"><span class="field__label">Приоритет</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Низкий</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Средний</button><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Высокий</button></div></div>
+<div class="field"><span class="field__label">Статус</span><div class="segment segment--in-form" role="radiogroup"><button class="segment__btn" role="radio" aria-pressed="true" aria-checked="true">Хочу</button><button class="segment__btn" role="radio" aria-pressed="false" aria-checked="false">Получил</button></div></div>
+<button class="btn btn--danger btn--block mt-2"><svg class="icon icon--20" aria-hidden="true"><use href="#i-trash"/></svg>Удалить желание</button>
+</div></div>
 </section>
 <div class="home-indicator" aria-hidden="true"></div>
 </div></figure>

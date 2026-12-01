@@ -134,17 +134,19 @@ ${edit ? `<button class="btn btn--danger btn--block mt-2">${icon('trash', 'icon-
 </div>`;
 }
 const wishSheetEnd = (o) => wishSheet(o).replace('class="sheet__body"', 'class="sheet__body" style="overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end"').replace('<div class="form">', '<div class="form" style="flex:none">');
-const wishSheet = (o) => sheet({ title: o.edit ? 'Желание' : 'Новое желание', body: wishForm(o), footer: `<button class="btn btn--primary btn--block">${o.edit ? 'Сохранить' : 'Добавить'}</button>` });
+const wishSheet = (o) => sheet({ title: o.edit ? 'Желание' : 'Новое желание', body: wishForm(o), action: o.edit ? 'Готово' : 'Добавить', saving: o.saving });
 
 export const wishlistFormPage = () => page({
   title: 'Форма желания',
-  intro: 'Bottom sheet поверх списка. Обязательное поле одно — название. Кнопка «Добавить/Сохранить» закреплена внизу и не прячется под клавиатурой. Ошибки показываются после нажатия «Добавить». Удаление — только с подтверждением.',
+  intro: 'Bottom sheet поверх списка. Обязательное поле одно — название. Главное действие — в шапке справа: «Добавить» (новое) / «Готово» (редактирование); футера с большой кнопкой нет — так кнопку не обрезает и не прячет клавиатура. Во время сохранения — «Добавляем…» / «Сохраняем…», «Отмена» неактивна. Ошибки показываются после нажатия «Добавить». Удаление — только с подтверждением.',
   body: section('', [
     shot('Новое желание — пустая форма', '', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheet({}) })),
     shot('Новое желание — загрузка фото', 'Фото сжимается на телефоне, затем грузится', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheet({ filled: true, uploading: true }) })),
     shot('Редактирование — заполнено', 'Фото: «Заменить» или удалить', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheet({ filled: true, edit: true }) })),
     shot('Редактирование — низ формы', 'Прокручено вниз: статус и удаление', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheetEnd({ filled: true, edit: true }) })),
     shot('Ошибки валидации', '', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheet({ errors: true }) })),
+    shot('Новое желание — сохраняем', 'После «Добавить»: кнопка «Добавляем…», обе кнопки шапки неактивны', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheet({ filled: true, saving: true }) })),
+    shot('Редактирование — сохраняем', 'После «Готово»: «Сохраняем…»', phone({ tab: 'wishlist', content: mineList(), overlay: wishSheet({ filled: true, edit: true, saving: true }) })),
     shot('Удаление — подтверждение', '', phone({ tab: 'wishlist', content: mineList(), overlay: dialog({ title: 'Удалить желание?', text: '«AirPods Pro 2» исчезнет из вашего списка. Это действие нельзя отменить.', confirm: 'Удалить' }) })),
   ]),
 });

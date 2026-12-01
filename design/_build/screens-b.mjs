@@ -43,7 +43,7 @@ ${fieldWrap('Обложка', filled ? uploadPreview('coral', 'image').replace(/
 ${edit ? `<button class="btn btn--danger btn--block mt-2">${icon('trash', 'icon--20')}Удалить поездку</button>` : ''}
 </div>`;
 }
-const tripSheet = (o) => sheet({ title: o.edit ? 'Поездка' : 'Новая поездка', body: tripForm(o), footer: `<button class="btn btn--primary btn--block">${o.edit ? 'Сохранить' : 'Добавить'}</button>` });
+const tripSheet = (o) => sheet({ title: o.edit ? 'Поездка' : 'Новая поездка', body: tripForm(o), action: o.edit ? 'Готово' : 'Добавить', saving: o.saving });
 
 export const tripsPage = () => page({
   title: 'Поездки',
@@ -112,7 +112,7 @@ ${fieldWrap('Фото', filled ? uploadPreview('amber', 'food') : upload(), { op
 ${edit ? `<button class="btn btn--danger btn--block mt-2">${icon('trash', 'icon--20')}Удалить место</button>` : ''}
 </div>`;
 }
-const placeSheet = (o) => sheet({ title: o.edit ? 'Место' : 'Новое место', body: placeForm(o), footer: `<button class="btn btn--primary btn--block">${o.edit ? 'Сохранить' : 'Добавить'}</button>` });
+const placeSheet = (o) => sheet({ title: o.edit ? 'Место' : 'Новое место', body: placeForm(o), action: o.edit ? 'Готово' : 'Добавить', saving: o.saving });
 const placeSheetEnd = (o) => placeSheet(o).replace('class="sheet__body"', 'class="sheet__body" style="overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end"');
 
 const almatyBase = () => `${almatyHero()}${catChips(0)}${placesGrouped(PLACES)}`;
@@ -174,7 +174,7 @@ ${edit ? fieldWrap('Статус', formSegment(['Хотим', 'Сделали'],
 ${edit ? `<button class="btn btn--danger btn--block mt-2">${icon('trash', 'icon--20')}Удалить</button>` : ''}
 </div>`;
 }
-const bucketSheet = (o) => sheet({ title: o.edit ? 'План' : 'Новый план', body: bucketForm(o), footer: `<button class="btn btn--primary btn--block">${o.edit ? 'Сохранить' : 'Добавить'}</button>` });
+const bucketSheet = (o) => sheet({ title: o.edit ? 'План' : 'Новый план', body: bucketForm(o), action: o.edit ? 'Готово' : 'Добавить', saving: o.saving });
 
 export const togetherPage = () => page({
   title: 'Вместе',
@@ -213,7 +213,7 @@ function profile({ uploading = false } = {}) {
 const profileSkeleton = () => `${largeHeader('Профиль')}<div class="profile-head" aria-busy="true"><div class="sk" style="width:104px;height:104px;border-radius:50%;margin-bottom:12px"></div><div class="sk sk-line" style="width:120px;height:20px"></div><div class="sk sk-line mt-2" style="width:160px"></div></div>
 <div class="group" style="padding:16px;display:flex;flex-direction:column;gap:20px"><div class="sk sk-line" style="width:70%"></div><div class="sk sk-line" style="width:85%"></div></div>
 <div class="group mt-6" style="padding:16px;display:flex;gap:12px;align-items:center"><div class="sk" style="width:40px;height:40px;border-radius:50%"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="sk sk-line" style="width:40%"></div><div class="sk sk-line" style="width:75%"></div></div></div>`;
-const nameSheet = (err = false) => sheet({ auto: true, title: 'Имя', body: `<div class="form">${field({ label: 'Как вас видит Анель', value: err ? '' : 'Бекзат', placeholder: 'Ваше имя', focus: !err, error: err ? 'Имя не может быть пустым' : '', hint: 'До 30 символов' })}</div>`, footer: `<button class="btn btn--primary btn--block">Сохранить</button>` });
+const nameSheet = (err = false) => sheet({ auto: true, title: 'Имя', body: `<div class="form">${field({ label: 'Как вас видит Анель', value: err ? '' : 'Бекзат', placeholder: 'Ваше имя', focus: !err, error: err ? 'Имя не может быть пустым' : '', hint: 'До 30 символов' })}</div>`, action: 'Готово' });
 
 export const profilePage = () => page({
   title: 'Профиль',
@@ -222,7 +222,7 @@ export const profilePage = () => page({
     shot('Профиль', '', phone({ tab: 'profile', content: profile() })),
     shot('Смена аватара', '', phone({ tab: 'profile', content: profile(), overlay: actionSheet({ title: 'Фото профиля', items: [['Выбрать из галереи', 'image'], ['Сделать фото', 'camera'], ['Удалить фото', 'trash', true]] }) })),
     shot('Аватар загружается', '', phone({ tab: 'profile', content: profile({ uploading: true }) })),
-    shot('Редактирование имени', 'Клавиатура не показана; кнопка остаётся видимой над ней', phone({ tab: 'profile', content: profile(), overlay: nameSheet() })),
+    shot('Редактирование имени', 'Короткий шит по высоте контента. «Готово» — в шапке, клавиатура её не перекрывает', phone({ tab: 'profile', content: profile(), overlay: nameSheet() })),
     shot('Имя — ошибка', '', phone({ tab: 'profile', content: profile(), overlay: nameSheet(true) })),
     shot('Выход — подтверждение', '', phone({ tab: 'profile', content: profile(), overlay: dialog({ ic: 'logout', title: 'Выйти из аккаунта?', text: 'Чтобы вернуться, понадобятся почта и пароль. Данные останутся на месте.', confirm: 'Выйти' }) })),
     shot('Загрузка', '', phone({ tab: 'profile', content: profileSkeleton() })),

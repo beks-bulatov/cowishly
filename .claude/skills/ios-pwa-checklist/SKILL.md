@@ -18,7 +18,7 @@ description: Чеклист iOS Safari PWA для Cowishly (установка �
 | 7 | Сессия живёт | supabase-js `persistSession: true` (localStorage), `autoRefreshToken: true` | QA: логин → закрыть контекст со storageState → открыть → пользователь залогинен |
 | 8 | Не «скачет» скролл | `overscroll-behavior: none` на body, контент скроллится внутри main; `height: 100dvh` | визуально, скриншоты |
 | 9 | Без двойного тапа-зума и подсветки | `touch-action: manipulation`; `-webkit-tap-highlight-color: transparent` | визуально |
-| 10 | Клавиатура не ломает layout | формы в bottom sheet/экране со скроллом, кнопка «Сохранить» доступна при открытой клавиатуре | ручная проверка на iPhone |
+| 10 | Клавиатура не ломает layout | Главное действие формы — **в шапке шторки** («Отмена · Заголовок · Добавить»), не в закреплённом футере: в iOS PWA футер обрезается под/после клавиатуры. Шторка привязана к .app (как таб-бар), без расчётов по visualViewport; тело скроллится | `tests/sheet-layout.mjs` + ручная проверка на iPhone |
 | 11 | Ссылки наружу | `target="_blank" rel="noopener"` — в standalone откроются в Safari-оверлее | ручная проверка |
 | 12 | Обновление приложения | `vite-plugin-pwa` `registerType: 'autoUpdate'`; кэш не держит старый index.html | после деплоя приложение подтягивает новую версию после перезапуска |
 

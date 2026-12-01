@@ -207,13 +207,21 @@ export const errorState = (text = 'Проверьте интернет и поп
   `<div class="state" role="alert"><div class="state__art state__art--danger">${icon('cloud-off')}</div><h2 class="state__title">Не удалось загрузить</h2><p class="state__text">${text}</p><button class="btn btn--secondary">${icon('refresh', 'icon--20')}Повторить</button></div>`;
 
 /* ---------- Оверлеи ---------- */
-export const sheet = ({ title, left = 'Отмена', right = '', body, footer, auto = false }) => `<div class="scrim"></div>
+/* Шит-форма: «Отмена · Заголовок · Действие». Главное действие — ТОЛЬКО в шапке справа
+   (iOS PWA обрезает fixed-футер / прячет его под клавиатуру). Футера у шитов нет.
+   action — 'Добавить' | 'Готово'; saving — показать «Добавляем…/Сохраняем…»; disabled — opacity .45 */
+export const sheet = ({ title, left = 'Отмена', action = '', saving = false, disabled = false, body, auto = false }) => {
+  const busyLabel = action === 'Готово' ? 'Сохраняем…' : 'Добавляем…';
+  const right = action
+    ? `<button class="text-btn text-btn--bold"${saving || disabled ? ' disabled' : ''}${saving ? ' aria-busy="true"' : ''}>${saving ? busyLabel : action}</button>`
+    : '<span></span>';
+  return `<div class="scrim"></div>
 <section class="sheet${auto ? ' sheet--auto' : ''}" role="dialog" aria-modal="true" aria-label="${title}">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">${left}</button><h2 class="sheet__title">${title}</h2>${right || '<span></span>'}</div>
+<div class="sheet__header"><button class="text-btn"${saving ? ' disabled' : ''}>${left}</button><h2 class="sheet__title">${title}</h2>${right}</div>
 <div class="sheet__body">${body}</div>
-${footer ? `<div class="sheet__footer">${footer}</div>` : ''}
 </section>`;
+};
 
 export const dialog = ({ title, text, confirm, cancel = 'Отмена', ic = 'trash' }) => `<div class="scrim"></div>
 <div class="dialog-wrap"><div class="dialog" role="alertdialog" aria-modal="true" aria-label="${title}">

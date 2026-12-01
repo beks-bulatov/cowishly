@@ -39,6 +39,7 @@ const frame = (h, inner, extra = '') => `<div class="ds-frame" style="height:${h
 const DS_CSS = `<style>
 .ds { max-width: 1100px; margin: 0 auto; padding: 8px 24px 80px; }
 .ds h2 { font-size: var(--fs-title-2); line-height: var(--lh-title-2); font-weight: 700; margin: 40px 0 12px; }
+.ds .sheet__title { font-size: var(--fs-headline); line-height: var(--lh-headline); font-weight: 600; margin: 0; }
 .ds h2 + p { color: var(--color-text-2); font-size: var(--fs-subhead); margin-bottom: 16px; max-width: 720px; }
 .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
@@ -168,13 +169,14 @@ ${demo('Скелетон', `<div style="align-self:stretch">${wishSkeleton(2).re
 
 <h2>Оверлеи</h2>
 <div class="ds-grid">
-${demo('Bottom sheet', frame(560, sheet({ title: 'Новый план', body: `<div class="form">${field({ label: 'Что хотим сделать', req: true, placeholder: 'Например, прыжок с парашютом' })}${field({ label: 'Заметка', opt: true, textarea: true, placeholder: 'Где, когда, что важно не забыть' })}</div>`, footer: '<button class="btn btn--primary btn--block">Добавить</button>' }).replace('class="sheet"', 'class="sheet" style="top:24px"') + '<div class="home-indicator"></div>'), 'Радиус 28 сверху, «ручка», шапка «Отмена · Заголовок», главная кнопка закреплена внизу над safe-area.')}
+${demo('Bottom sheet — форма', frame(560, sheet({ title: 'Новый план', action: 'Добавить', body: `<div class="form">${field({ label: 'Что хотим сделать', req: true, placeholder: 'Например, прыжок с парашютом' })}${field({ label: 'Заметка', opt: true, textarea: true, placeholder: 'Где, когда, что важно не забыть' })}</div>` }).replace('class="sheet"', 'class="sheet" style="top:24px"') + '<div class="home-indicator"></div>'), 'Радиус 28 сверху, «ручка», шапка «Отмена · Заголовок · Добавить». Главное действие формы — <b>только в шапке справа</b> (text-btn, accent, 600): «Добавить» для новой записи, «Готово» при редактировании. <b>Никогда не в футере</b>: в iOS PWA закреплённый снизу футер обрезается и уходит под клавиатуру. Тело скроллится, нижний отступ тела — safe-area + 24. «Удалить …» (danger) — последним элементом тела, только при редактировании.')}
+${demo('Шапка шита — состояния', `<div style="align-self:stretch;display:flex;flex-direction:column;gap:12px">${[['Новое желание', 'Добавить', false, false], ['Желание', 'Готово', false, false], ['Новый план', 'Добавить', true, false], ['Желание', 'Готово', true, false], ['Новое место', 'Добавить', false, true]].map(([t, a, saving, dis]) => `<div class="sheet__header" style="background:var(--color-surface);border-radius:16px;box-shadow:var(--shadow-card)"><button class="text-btn"${saving ? ' disabled' : ''}>Отмена</button><h2 class="sheet__title">${t}</h2><button class="text-btn text-btn--bold"${saving || dis ? ' disabled' : ''}>${saving ? (a === 'Готово' ? 'Сохраняем…' : 'Добавляем…') : a}</button></div>`).join('')}</div>`, 'Обычное · редактирование · сохранение («Добавляем…» / «Сохраняем…», обе кнопки неактивны) · неактивно (opacity .45, например пока грузится фото). Заголовок 17/600 в одну строку, при нехватке места — многоточие; кнопки не сжимаются.')}
 ${demo('Диалог удаления', frame(400, dialog({ title: 'Удалить желание?', text: '«AirPods Pro 2» исчезнет из вашего списка. Это действие нельзя отменить.', confirm: 'Удалить' })))}
 ${demo('Action sheet', frame(330, actionSheet({ title: 'Фото профиля', items: [['Выбрать из галереи', 'image'], ['Сделать фото', 'camera'], ['Удалить фото', 'trash', true]] }) + '<div class="home-indicator"></div>'))}
 ${demo('Тост', frame(170, toast('«Поужинать в Gakku» — сделали!') + tabbar('together') + '<div class="home-indicator"></div>'), 'Тёмный, над таб-баром, 4–5 с, с действием «Отменить».')}
 </div>
 </div>`;
-  return page({ title: 'Дизайн-система', intro: 'Токены — в <code>design/tokens.css</code> (CSS custom properties), компоненты — в <code>design/app.css</code>. Статус: черновик, ждёт утверждения.', body });
+  return page({ title: 'Дизайн-система', intro: 'Токены — в <code>design/tokens.css</code> (CSS custom properties), компоненты — в <code>design/app.css</code>. Статус: утверждено пользователем 2026-12-01; 2026-12-01 — главное действие шита перенесено в шапку.', body });
 };
 
 /* =========================== INDEX =========================== */
@@ -201,7 +203,7 @@ const INDEX_CSS = `<style>
 </style>`;
 const indexPage = () => page({
   back: false, title: 'Cowishly — макеты', intro: 'Этап 1: дизайн-система и все экраны. Эталон iPhone 390×844, светлая тема. Каждый экран показан во всех состояниях; рамки идут рядом на компьютере и друг под другом на телефоне.',
-  body: `${INDEX_CSS}<div class="idx"><div class="idx-hero"><img src="icon.svg" alt="Иконка Cowishly"><div><strong style="font-size:var(--fs-title-3)">Cowishly</strong><span class="d">Статус: черновик, ждёт утверждения</span></div></div>
+  body: `${INDEX_CSS}<div class="idx"><div class="idx-hero"><img src="icon.svg" alt="Иконка Cowishly"><div><strong style="font-size:var(--fs-title-3)">Cowishly</strong><span class="d">Статус: утверждено 2026-12-01</span></div></div>
 ${IDX.map(([g, items]) => `<h2>${g}</h2><div class="group" style="margin:0">${items.map(([href, t, d]) => `<a href="${href}"><span><strong>${t}</strong><span class="d">${d}</span></span>${icon('chevron-right', 'icon-trail')}</a>`).join('')}</div>`).join('')}
 <p class="note">Макеты — статичный HTML, открываются офлайн. Исходник генератора: <code>design/_build/</code> (<code>node design/_build/build.mjs</code>).</p></div>`,
 });

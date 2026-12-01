@@ -13,11 +13,12 @@
 <header class="doc-header">
   <a class="doc-header__back" href="index.html"><svg class="icon icon--20" aria-hidden="true"><use href="#i-chevron-left"/></svg>Все экраны</a>
   <h1>Дизайн-система</h1>
-  <p>Токены — в <code>design/tokens.css</code> (CSS custom properties), компоненты — в <code>design/app.css</code>. Статус: черновик, ждёт утверждения.</p>
+  <p>Токены — в <code>design/tokens.css</code> (CSS custom properties), компоненты — в <code>design/app.css</code>. Статус: утверждено пользователем 2026-12-01; 2026-12-01 — главное действие шита перенесено в шапку.</p>
 </header>
 <style>
 .ds { max-width: 1100px; margin: 0 auto; padding: 8px 24px 80px; }
 .ds h2 { font-size: var(--fs-title-2); line-height: var(--lh-title-2); font-weight: 700; margin: 40px 0 12px; }
+.ds .sheet__title { font-size: var(--fs-headline); line-height: var(--lh-headline); font-weight: 600; margin: 0; }
 .ds h2 + p { color: var(--color-text-2); font-size: var(--fs-subhead); margin-bottom: 16px; max-width: 720px; }
 .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
@@ -162,13 +163,13 @@
 
 <h2>Оверлеи</h2>
 <div class="ds-grid">
-<div class="ds-demo"><div class="ds-demo__title">Bottom sheet</div><p class="ds-demo__note">Радиус 28 сверху, «ручка», шапка «Отмена · Заголовок», главная кнопка закреплена внизу над safe-area.</p><div class="ds-demo__body"><div class="ds-frame" style="height:560px;"><div class="scrim"></div>
+<div class="ds-demo"><div class="ds-demo__title">Bottom sheet — форма</div><p class="ds-demo__note">Радиус 28 сверху, «ручка», шапка «Отмена · Заголовок · Добавить». Главное действие формы — <b>только в шапке справа</b> (text-btn, accent, 600): «Добавить» для новой записи, «Готово» при редактировании. <b>Никогда не в футере</b>: в iOS PWA закреплённый снизу футер обрезается и уходит под клавиатуру. Тело скроллится, нижний отступ тела — safe-area + 24. «Удалить …» (danger) — последним элементом тела, только при редактировании.</p><div class="ds-demo__body"><div class="ds-frame" style="height:560px;"><div class="scrim"></div>
 <section class="sheet" style="top:24px" role="dialog" aria-modal="true" aria-label="Новый план">
 <div class="sheet__grabber" aria-hidden="true"></div>
-<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новый план</h2><span></span></div>
+<div class="sheet__header"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новый план</h2><button class="text-btn text-btn--bold">Добавить</button></div>
 <div class="sheet__body"><div class="form"><div class="field"><label class="field__label" for="f6">Что хотим сделать <span class="req">*</span></label><input class="input" type="text" id="f6" placeholder="Например, прыжок с парашютом"></div><div class="field"><label class="field__label" for="f7">Заметка <span class="opt">· необязательно</span></label><textarea class="textarea" id="f7" placeholder="Где, когда, что важно не забыть"></textarea></div></div></div>
-<div class="sheet__footer"><button class="btn btn--primary btn--block">Добавить</button></div>
 </section><div class="home-indicator"></div></div></div></div>
+<div class="ds-demo"><div class="ds-demo__title">Шапка шита — состояния</div><p class="ds-demo__note">Обычное · редактирование · сохранение («Добавляем…» / «Сохраняем…», обе кнопки неактивны) · неактивно (opacity .45, например пока грузится фото). Заголовок 17/600 в одну строку, при нехватке места — многоточие; кнопки не сжимаются.</p><div class="ds-demo__body"><div style="align-self:stretch;display:flex;flex-direction:column;gap:12px"><div class="sheet__header" style="background:var(--color-surface);border-radius:16px;box-shadow:var(--shadow-card)"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое желание</h2><button class="text-btn text-btn--bold">Добавить</button></div><div class="sheet__header" style="background:var(--color-surface);border-radius:16px;box-shadow:var(--shadow-card)"><button class="text-btn">Отмена</button><h2 class="sheet__title">Желание</h2><button class="text-btn text-btn--bold">Готово</button></div><div class="sheet__header" style="background:var(--color-surface);border-radius:16px;box-shadow:var(--shadow-card)"><button class="text-btn" disabled>Отмена</button><h2 class="sheet__title">Новый план</h2><button class="text-btn text-btn--bold" disabled>Добавляем…</button></div><div class="sheet__header" style="background:var(--color-surface);border-radius:16px;box-shadow:var(--shadow-card)"><button class="text-btn" disabled>Отмена</button><h2 class="sheet__title">Желание</h2><button class="text-btn text-btn--bold" disabled>Сохраняем…</button></div><div class="sheet__header" style="background:var(--color-surface);border-radius:16px;box-shadow:var(--shadow-card)"><button class="text-btn">Отмена</button><h2 class="sheet__title">Новое место</h2><button class="text-btn text-btn--bold" disabled>Добавить</button></div></div></div></div>
 <div class="ds-demo"><div class="ds-demo__title">Диалог удаления</div><div class="ds-demo__body"><div class="ds-frame" style="height:400px;"><div class="scrim"></div>
 <div class="dialog-wrap"><div class="dialog" role="alertdialog" aria-modal="true" aria-label="Удалить желание?">
 <div class="dialog__icon"><svg class="icon icon--28" aria-hidden="true"><use href="#i-trash"/></svg></div>
