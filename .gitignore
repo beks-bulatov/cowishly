@@ -1,0 +1,27 @@
+# deps & build
+node_modules/
+dist/
+dev-dist/
+
+# env — секреты никогда не коммитим
+.env
+.env.*
+!.env.example
+
+# supabase local
+supabase/.temp/
+supabase/.branches/
+
+# playwright / qa artifacts
+test-results/
+playwright-report/
+qa/screenshots/
+
+# claude local settings
+.claude/settings.local.json
+
+# os / editor
+.DS_Store
+*.log
+.vscode/
+.idea/
