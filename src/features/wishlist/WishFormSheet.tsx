@@ -228,6 +228,16 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
         title={isEdit ? 'Желание' : 'Новое желание'}
         onClose={onClose}
         busy={busy}
+        right={
+          <button
+            type="submit"
+            form={formId}
+            className="text-btn text-btn--bold"
+            disabled={busy || processing || deleting}
+          >
+            {isEdit ? 'Готово' : 'Добавить'}
+          </button>
+        }
         footer={
           <Button
             type="submit"

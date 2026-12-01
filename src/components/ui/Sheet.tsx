@@ -65,6 +65,37 @@ function useVisualViewport(active: boolean): Viewport | null {
   return vp
 }
 
+/** ВРЕМЕННО (BUG-4-06): диагностика размеров экрана на реальном iPhone. Удалить после починки. */
+function ViewportDebug({ sheetRef }: { sheetRef: React.RefObject<HTMLElement | null> }) {
+  const [text, setText] = useState('')
+  useEffect(() => {
+    const tick = () => {
+      const vv = window.visualViewport
+      const el = sheetRef.current
+      const r = el?.getBoundingClientRect()
+      const f = el?.querySelector('.sheet__footer')?.getBoundingClientRect()
+      const probe = document.createElement('div')
+      probe.style.cssText = 'position:fixed;top:0;left:0;height:100dvh;width:1px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none'
+      document.body.appendChild(probe)
+      const cs = getComputedStyle(probe)
+      const dvh = probe.getBoundingClientRect().height
+      const st = cs.paddingTop, sb = cs.paddingBottom
+      probe.remove()
+      const n = (x: number | undefined) => (x == null ? '-' : Math.round(x))
+      setText(
+        `ih ${innerHeight} ch ${document.documentElement.clientHeight} sh ${screen.height} dvh ${n(dvh)} | ` +
+          `vv h ${n(vv?.height)} oT ${n(vv?.offsetTop)} pT ${n(vv?.pageTop)} | sY ${n(window.scrollY)} | ` +
+          `safe ${st}/${sb} | sheet ${n(r?.top)}-${n(r?.bottom)} foot ${n(f?.top)}-${n(f?.bottom)} | ` +
+          `${(navigator as Navigator & { standalone?: boolean }).standalone ? 'PWA' : 'web'}`,
+      )
+    }
+    tick()
+    const id = window.setInterval(tick, 700)
+    return () => window.clearInterval(id)
+  }, [sheetRef])
+  return <div style={{ fontSize: 10, lineHeight: '13px', color: '#9A8E85', padding: '0 12px 4px', fontFamily: 'ui-monospace, monospace', wordBreak: 'break-all' }}>{text}</div>
+}
+
 /** Bottom sheet по макету: overlay, ручка, «Отмена · Заголовок», скролл тела, футер. */
 export function Sheet({ open, title, onClose, children, footer, right, cancelText = 'Отмена', busy = false, auto = false }: Props) {
   const titleId = useId()
@@ -162,6 +193,7 @@ export function Sheet({ open, title, onClose, children, footer, right, cancelTex
             {right ?? <span />}
           </div>
         </div>
+        <ViewportDebug sheetRef={sheetRef} />
         <div className="sheet__body">{children}</div>
         {footer && <div className="sheet__footer">{footer}</div>}
       </section>
