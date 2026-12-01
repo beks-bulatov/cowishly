@@ -5,7 +5,7 @@ description: Дизайн-система Cowishly — токены (цвета, 
 
 # Дизайн-система Cowishly
 
-> **Статус: черновик, ждёт утверждения пользователя** (Этап 1).
+> **Статус: утверждено пользователем 2026-12-01.** Изменения только через правку генератора и согласование.
 > Источник правды: `design/tokens.css` (все токены, CSS custom properties) + `design/app.css` (компоненты) + витрина `design/design-system.html`. Макеты экранов — `design/*.html`, их генератор — `design/_build/` (`node design/_build/build.mjs`).
 > Tailwind-конфиг строится из токенов ниже (`theme.extend.colors/fontSize/spacing/borderRadius/boxShadow` → `var(--…)`); сам `tokens.css` подключается в приложении как есть.
 
