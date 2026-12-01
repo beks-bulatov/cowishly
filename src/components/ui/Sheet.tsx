@@ -25,9 +25,11 @@ type Viewport = { top: number; height: number; keyboard: boolean }
 /**
  * Видимая область экрана (visual viewport). На iOS клавиатура уменьшает только её, а layout viewport
  * и 100dvh в standalone-PWA могут не меняться (а на новых iOS меняется и innerHeight), поэтому
- * разница innerHeight − visualViewport ненадёжна. Шит вписываем прямо в visual viewport:
- * top = pageTop (сколько iOS прокрутил страницу), height = высота видимой области.
+ * разница innerHeight − visualViewport ненадёжна. Шит (position: fixed) вписываем прямо в visual viewport:
+ * top = offsetTop (сдвиг видимой области внутри экрана), height = её высота.
  * Так футер с главной кнопкой всегда над клавиатурой.
+ * После закрытия клавиатуры iOS часто оставляет документ прокрученным: возвращаем его в 0,
+ * иначе сдвинутым остаётся всё приложение (таб-бар, шапки).
  */
 function useVisualViewport(active: boolean): Viewport | null {
   const [vp, setVp] = useState<Viewport | null>(null)
@@ -37,16 +39,26 @@ function useVisualViewport(active: boolean): Viewport | null {
     let maxHeight = vv.height
     const update = () => {
       maxHeight = Math.max(maxHeight, vv.height)
-      setVp({ top: Math.round(vv.pageTop), height: Math.round(vv.height), keyboard: maxHeight - vv.height > 60 })
+      const keyboard = maxHeight - vv.height > 60
+      if (!keyboard && (window.scrollY !== 0 || document.documentElement.scrollTop !== 0)) window.scrollTo(0, 0)
+      setVp({ top: Math.max(0, Math.round(vv.offsetTop)), height: Math.round(vv.height), keyboard })
+    }
+    // iOS не всегда присылает resize после закрытия клавиатуры: пересчитываем при потере фокуса с задержкой.
+    const timers: number[] = []
+    const onFocusOut = () => {
+      timers.push(window.setTimeout(update, 100), window.setTimeout(update, 400))
     }
     update()
     vv.addEventListener('resize', update)
     vv.addEventListener('scroll', update)
     window.addEventListener('scroll', update)
+    document.addEventListener('focusout', onFocusOut)
     return () => {
+      timers.forEach((t) => window.clearTimeout(t))
       vv.removeEventListener('resize', update)
       vv.removeEventListener('scroll', update)
       window.removeEventListener('scroll', update)
+      document.removeEventListener('focusout', onFocusOut)
       setVp(null)
     }
   }, [active])
