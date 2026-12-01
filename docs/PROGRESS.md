@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Текущий этап
-**Этап 2: База** (в работе: db-engineer пишет миграции и RLS)
+**Этап 2: База**: гейт, ждём «ок»
 
 ## Этапы
 | # | Этап | Статус |
@@ -21,6 +21,15 @@
 
 - 2026-12-01: Этап 1: дизайн-система (`design/tokens.css`, `design/app.css`, `design/design-system.html`), 9 страниц макетов, иконка, генератор `design/_build/`. Проверка WebKit 390 px: нет горизонтального скролла, поля ≥ 16 px, тап-зоны ≥ 44 px, нет JS-ошибок. Скриншоты не в репо (15 MB).
 
+- 2026-12-01: Этап 2: 4 миграции применены к Supabase `cowishly` (ref jfksqmrcjtcyoexxrydd, Frankfurt). Тест доступа `supabase/tests/rls_test.sql` на удалённой БД: 76 PASS / 0 FAIL, база после теста пустая. Security и performance advisors: 0 замечаний. `.env.local` создан (URL + publishable key), `.env.example` в репо.
+
+## Заметки для Этапа 3 (frontend-dev)
+- В `.update()` передавать только разрешённые колонки (UPDATE выдан по колонкам), иначе 42501.
+- `photo_path` / `avatar_path` / `cover_path` начинаются с `<uid>/`.
+- `reservations` НЕ в Realtime: после «Беру на себя» и «Отменить» перечитывать брони запросом.
+- Ключи статусов в БД: wishlist want/got; trips dream/plan/visited; places want/visited (категории food/view/activity/hotel/shopping); bucket want/done (категории restaurant/movie/experience/other). UI переводит на русский.
+- В Auth включено подтверждение email (autoconfirm off). Решить с пользователем на Этапе 3: оставить или выключить на время регистрации.
+
 ## Дальше (Этап 0)
 - [x] Установлены: brew 7.0.18, node 26.13.1, npm 11.20.0, gh 2.106.0, supabase 3.4.0
 - [x] `gh auth login`: beks-bulatov, scopes repo + workflow (до этого чинили права на ~/.config, папка принадлежала root)
@@ -38,3 +47,4 @@
 - 2026-12-01: список агентов и скиллов утверждён.
 - 2026-12-01: Этап 0 принят («ок»). Визуальный дефолт для Этапа 1: тёплый off-white, коралловый акцент, системный шрифт, скругления 16–20 px.
 - 2026-12-01: Этап 1 принят без правок («ок»). Дизайн-система утверждена. Макеты: https://claude.ai/artifact/EE5iyLEEENbHRNN1m5hVzR (приватная ссылка).
+- 2026-12-01: разрешено запускать тестовый SQL (с откатом) на production-базе через CLI.
