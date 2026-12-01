@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Текущий этап
-**Этап 0: Сетап** (в работе)
+**Этап 0: Сетап**: гейт, ждём «ок»
 
 ## Этапы
 | # | Этап | Статус |
@@ -20,11 +20,12 @@
 - 2026-12-01: агенты ui-designer, db-engineer, frontend-dev, qa-tester, reviewer; скиллы stage-report, ios-pwa-checklist, supabase-rls-patterns, design-system (заготовка).
 
 ## Дальше (Этап 0)
-- [ ] Пользователь ставит Homebrew (установлен, PATH не настроен), node, gh, supabase CLI и делает `gh auth login`
+- [x] Установлены: brew 7.0.18, node 26.13.1, npm 11.20.0, gh 2.106.0, supabase 3.4.0
+- [ ] `gh auth login` не выполнен (нужен до Этапа 3)
 - [x] git identity: `beks-bulatov` / noreply email (локально в репо)
 - [x] Агенты (5) и скиллы (4) созданы
 - [x] Первый коммит
-- [ ] Перепроверка окружения → гейт Этапа 0
+- [x] Перепроверка окружения → гейт Этапа 0 показан
 
 ## Открытые вопросы
 - нет
