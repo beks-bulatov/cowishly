@@ -22,3 +22,4 @@
 - 2026-12-01: ключи Supabase в CI передаются через GitHub Variables, а не Secrets. Publishable key публичный по дизайну и всё равно попадает в бандл.
 - 2026-12-01: в CI используется Node 22 LTS, локально Node 26. Права `pages/id-token` выданы только job deploy.
 - 2026-12-01: выход делается через `signOut({scope:'local'})`, только на этом устройстве. Так он работает и без сети.
+- 2026-12-01: QA проводится на отдельном Supabase-проекте `cowishly-qa` (ref wqjcahphodnthvrlptyt, Frankfurt, free), туда применяются те же миграции. Тестовые пользователи и данные не попадают в боевую базу, логика «ровно двое» не ломается. Креды лежат локально в `.env.qa.local` (gitignored): пароль БД, URL и publishable key. Secret key никуда не сохраняется.
