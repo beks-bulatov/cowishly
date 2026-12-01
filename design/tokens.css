@@ -1,0 +1,105 @@
+/* =====================================================================
+   Cowishly — дизайн-токены (единый источник правды)
+   Статус: черновик, ждёт утверждения пользователя.
+   Перенос в Tailwind: см. .claude/skills/design-system/SKILL.md
+   ===================================================================== */
+:root {
+  /* ---------- Цвет: основа ---------- */
+  --color-bg: #FAF6F1;            /* тёплый off-white, фон экранов */
+  --color-surface: #FFFFFF;       /* карточки, шиты, таб-бар */
+  --color-surface-2: #F5EFE8;     /* утопленные: поля ввода, трек сегмента */
+  --color-surface-3: #EDE5DC;     /* скелетоны, пустые звёзды/сердца */
+  --color-border: #EBE2D8;        /* тонкие разделители и рамки */
+  --color-border-strong: #D8CBBE; /* рамки чекбоксов, пунктир загрузки фото */
+
+  /* ---------- Цвет: текст ---------- */
+  --color-text: #2B2420;          /* основной (15.6:1 на белом) */
+  --color-text-2: #6E625A;        /* вторичный (5.9:1) */
+  --color-text-3: #9A8E85;        /* плейсхолдеры, неактивные вкладки (3.2:1) — не для важного текста */
+  --color-on-accent: #FFFFFF;
+
+  /* ---------- Цвет: акцент (тёплый коралл / терракота) ---------- */
+  --color-accent: #D95F43;        /* основные кнопки, активная вкладка, FAB */
+  --color-accent-pressed: #BF4E34;
+  --color-accent-soft: #FBE9E3;   /* фоны вторичных кнопок, бейдж «Хочу/Хотим» */
+  --color-accent-ink: #A8432B;    /* текст на accent-soft (5.5:1) */
+
+  /* ---------- Цвет: вторичный (шалфей) — «сделано/получено/были», Анель ---------- */
+  --color-sage: #5E8A74;
+  --color-sage-soft: #E4EFE8;
+  --color-sage-ink: #3D6652;
+
+  /* ---------- Цвет: статусы поездок ---------- */
+  --color-lilac-soft: #EEEAF8;    /* «Мечтаем» */
+  --color-lilac-ink: #5A4A9E;
+  --color-amber-soft: #FBF0DA;    /* «Планируем» */
+  --color-amber-ink: #8A5B0A;
+
+  /* ---------- Цвет: семантика ---------- */
+  --color-success: var(--color-sage);
+  --color-success-soft: var(--color-sage-soft);
+  --color-danger: #C8392F;
+  --color-danger-pressed: #AA2E25;
+  --color-danger-soft: #FBE6E3;
+  --color-danger-ink: #A32C23;
+  --color-star: #F0A53A;
+  --color-overlay: rgba(43, 36, 32, 0.42);
+  --color-toast: #2B2420;
+  --color-toast-action: #FFB59E;
+
+  /* ---------- Типографика (iOS-шкала, системный шрифт) ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --fs-large-title: 34px;  --lh-large-title: 41px;  /* 700, заголовок вкладки */
+  --fs-title-1: 28px;      --lh-title-1: 34px;      /* 700, имя поездки на обложке */
+  --fs-title-2: 22px;      --lh-title-2: 28px;      /* 700, имя в профиле */
+  --fs-title-3: 20px;      --lh-title-3: 25px;      /* 600, заголовки пустых состояний, диалогов */
+  --fs-headline: 17px;     --lh-headline: 22px;     /* 600, названия в карточках, кнопки */
+  --fs-body: 17px;         --lh-body: 22px;         /* 400, поля ввода, основной текст */
+  --fs-callout: 16px;      --lh-callout: 21px;      /* 400, минимальный размер для полей ввода */
+  --fs-subhead: 15px;      --lh-subhead: 20px;      /* 400/500, заметки, чипы, вторичные кнопки */
+  --fs-footnote: 13px;     --lh-footnote: 18px;     /* 400/600, подписи полей, мета */
+  --fs-caption: 12px;      --lh-caption: 16px;      /* 600, бейджи */
+  --fs-tab: 10px;          --lh-tab: 12px;          /* 600, подписи таб-бара */
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* ---------- Отступы (сетка 4 pt) ---------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;   /* горизонтальный отступ экрана */
+  --space-5: 20px;   /* отступ внутри шита */
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---------- Радиусы ---------- */
+  --radius-xs: 8px;    /* скелетон-строки, мини-превью */
+  --radius-sm: 12px;   /* фото в карточке места, плашки */
+  --radius-md: 16px;   /* поля ввода, фото желания, тост */
+  --radius-lg: 20px;   /* карточки, обложки, диалог */
+  --radius-xl: 28px;   /* верх bottom sheet */
+  --radius-full: 999px;/* кнопки, чипы, бейджи, сегмент, аватары */
+
+  /* ---------- Тени (тёплые, мягкие) ---------- */
+  --shadow-card: 0 1px 2px rgba(74, 52, 38, 0.05), 0 4px 14px rgba(74, 52, 38, 0.06);
+  --shadow-raised: 0 2px 6px rgba(74, 52, 38, 0.08), 0 10px 28px rgba(74, 52, 38, 0.12);
+  --shadow-fab: 0 6px 16px rgba(217, 95, 67, 0.36);
+  --shadow-sheet: 0 -6px 30px rgba(74, 52, 38, 0.14);
+  --shadow-segment: 0 1px 3px rgba(74, 52, 38, 0.12);
+
+  /* ---------- Размеры ---------- */
+  --tap-min: 44px;
+  --button-h: 50px;        /* основная кнопка */
+  --button-h-sm: 44px;     /* компактная кнопка */
+  --input-h: 50px;
+  --tabbar-h: 49px;        /* без safe-area */
+  --fab-size: 56px;
+  --avatar-sm: 24px; --avatar-md: 40px; --avatar-lg: 104px;
+
+  /* ---------- Движение ---------- */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

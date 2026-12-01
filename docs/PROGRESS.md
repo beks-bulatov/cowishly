@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Текущий этап
-**Этап 1: Дизайн** (в работе: ui-designer делает дизайн-систему и макеты)
+**Этап 1: Дизайн**: гейт, ждём правки/«ок» пользователя
 
 ## Этапы
 | # | Этап | Статус |
@@ -18,6 +18,8 @@
 ## Сделано
 - 2026-12-01: `git init` (ветка `main`), структура папок, `.gitignore`, CLAUDE.md, docs/.
 - 2026-12-01: агенты ui-designer, db-engineer, frontend-dev, qa-tester, reviewer; скиллы stage-report, ios-pwa-checklist, supabase-rls-patterns, design-system (заготовка).
+
+- 2026-12-01: Этап 1: дизайн-система (`design/tokens.css`, `design/app.css`, `design/design-system.html`), 9 страниц макетов, иконка, генератор `design/_build/`. Проверка WebKit 390 px: нет горизонтального скролла, поля ≥ 16 px, тап-зоны ≥ 44 px, нет JS-ошибок. Скриншоты не в репо (15 MB).
 
 ## Дальше (Этап 0)
 - [x] Установлены: brew 7.0.18, node 26.13.1, npm 11.20.0, gh 2.106.0, supabase 3.4.0
