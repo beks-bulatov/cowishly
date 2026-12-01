@@ -18,3 +18,7 @@
 - 2026-12-01: `profiles.email` и `avatar_path` хранятся в профиле и синхронизируются триггером. Клиенту `auth.users` недоступен, а email партнёра нужен для экрана профиля.
 - 2026-12-01: тест доступа написан на PL/pgSQL и откатывает себя сам, без pgTAP. `supabase test db` требует Docker. Запуск: `supabase db query --remote --yes -f supabase/tests/rls_test.sql`.
 - 2026-12-01: у платформенной функции `rls_auto_enable` (auto-RLS) отобран EXECUTE для anon и authenticated. Без этого advisor выдавал предупреждение.
+- 2026-12-01: `react-router` 8 вместо `react-router-dom`. Начиная с v7 это основной пакет, а `-dom` только реэкспортирует его.
+- 2026-12-01: ключи Supabase в CI передаются через GitHub Variables, а не Secrets. Publishable key публичный по дизайну и всё равно попадает в бандл.
+- 2026-12-01: в CI используется Node 22 LTS, локально Node 26. Права `pages/id-token` выданы только job deploy.
+- 2026-12-01: выход делается через `signOut({scope:'local'})`, только на этом устройстве. Так он работает и без сети.
