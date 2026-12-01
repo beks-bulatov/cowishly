@@ -234,21 +234,10 @@ export function WishFormSheet({ uid, wish, onClose, onSaved, onDeleted }: Props)
             form={formId}
             className="text-btn text-btn--bold"
             disabled={busy || processing || deleting}
+            aria-busy={saving || undefined}
           >
-            {isEdit ? 'Готово' : 'Добавить'}
+            {saving ? (isEdit ? 'Сохраняем…' : 'Добавляем…') : isEdit ? 'Готово' : 'Добавить'}
           </button>
-        }
-        footer={
-          <Button
-            type="submit"
-            form={formId}
-            block
-            loading={saving}
-            loadingText={isEdit ? 'Сохраняем…' : 'Добавляем…'}
-            disabled={processing || deleting}
-          >
-            {isEdit ? 'Сохранить' : 'Добавить'}
-          </Button>
         }
       >
         <form id={formId} className="form" noValidate onSubmit={(e) => void onSubmit(e)}>

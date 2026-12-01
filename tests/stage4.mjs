@@ -224,7 +224,7 @@ async function fillForm(page, { photo, title, url, price, priority, status }) {
   if (status) await sheet.getByRole('radio', { name: status }).click()
 }
 async function submitForm(page) {
-  await page.locator('section.sheet .sheet__footer button[type=submit]').click()
+  await page.locator('section.sheet .sheet__header button[type=submit]').click()
 }
 async function addWish(page, data, { expectToast = 'Желание добавлено' } = {}) {
   await openNewForm(page)

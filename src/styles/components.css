@@ -328,21 +328,18 @@
      ===================================================================== */
   .scrim { position: absolute; inset: 0; background: var(--color-overlay); z-index: 50; }
   .sheet {
-    /* fixed, а не absolute: если iOS прокрутил документ (после клавиатуры), шит не уезжает за край .app и не обрезается. */
-    position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 480px; z-index: 60;
-    /* Вписываемся в видимую область (visual viewport): с клавиатурой iOS футер остаётся над ней. Без JS: весь экран. */
-    top: calc(var(--vv-top, 0px) + var(--safe-top) + 11px);
-    height: calc(var(--vv-h, 100dvh) - var(--safe-top) - 11px);
+    /* Как таб-бар: привязка к .app (top под статус-баром, bottom: 0). Без visualViewport — см. Sheet.tsx. */
+    position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--safe-top) + 11px); z-index: 60;
     background: var(--color-surface); border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-sheet);
     display: flex; flex-direction: column;
   }
-  .sheet--auto { top: auto; height: auto; bottom: 0; max-height: calc(var(--vv-h, 100dvh) - var(--safe-top) - 11px); }
+  .sheet--auto { top: auto; max-height: calc(100% - var(--safe-top) - 11px); }
   .sheet__grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--color-border-strong); margin: 6px auto 0; flex: none; }
   .sheet__header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 2px var(--space-2) 0; min-height: 48px; flex: none; }
   .sheet__header .text-btn:first-child { justify-self: start; }
   .sheet__header > :last-child { justify-self: end; }
   .sheet__title { font-size: var(--fs-headline); font-weight: 600; }
-  .sheet__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-5) var(--space-6); scrollbar-width: none; }
+  .sheet__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-5) calc(var(--safe-bottom) + var(--space-6)); scrollbar-width: none; }
   .sheet__body::-webkit-scrollbar { display: none; }
   .sheet__footer { flex: none; padding: var(--space-3) var(--space-5) calc(var(--safe-bottom) + var(--space-2)); border-top: 0.5px solid var(--color-border); background: var(--color-surface); }
   
@@ -409,20 +406,19 @@
   .scrim--dialog { z-index: 65; }
 
   /* Bottom sheet: появление/закрытие, свайп, клавиатура */
-  .scrim--sheet { position: fixed; animation: scrim-in 0.22s ease-out both; }
+  .scrim--sheet { animation: scrim-in 0.22s ease-out both; }
   .scrim--sheet.is-closing { animation: scrim-out 0.22s ease-in both; }
   .sheet { animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transition: transform 0.2s ease-out; outline: none; }
   .sheet.is-closing { transform: translateY(100%); transition: transform 0.22s ease-in; }
   .sheet.is-dragging { transition: none; }
   .sheet__drag { flex: none; touch-action: none; }
-  .sheet.has-keyboard .sheet__footer { padding-bottom: var(--space-3); }
   @keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
   @keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes scrim-out { from { opacity: 1; } to { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .sheet, .scrim--sheet, .scrim--sheet.is-closing { animation: none; } }
 
   /* Тост при открытом шите — над футером шита */
-  .app:has(.sheet) .toast { z-index: 80; bottom: calc(var(--safe-bottom) + 84px); }
+  .app:has(.sheet) .toast { z-index: 80; bottom: calc(var(--safe-bottom) + var(--space-4)); }
 
   /* Фото в форме */
   .upload-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
