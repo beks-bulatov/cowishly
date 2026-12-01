@@ -11,4 +11,10 @@ export type ToastOptions = {
   duration?: number
 }
 
-export const ToastContext = createContext<((t: ToastOptions) => void) | null>(null)
+/** Показать тост; возвращает id (чтобы потом при необходимости скрыть именно его). */
+export type ShowToast = (t: ToastOptions) => number
+/** Скрыть тост с этим id (если он ещё на экране). */
+export type DismissToast = (id: number) => void
+
+export const ToastContext = createContext<ShowToast | null>(null)
+export const ToastDismissContext = createContext<DismissToast | null>(null)

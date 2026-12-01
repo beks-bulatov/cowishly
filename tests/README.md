@@ -1,0 +1,46 @@
+# Тесты Cowishly (QA)
+
+Тесты гоняются против **отдельного QA-проекта Supabase** (не боевого). Скрипт сам откажется работать, если URL указывает на боевой проект.
+
+## Этап 4 — Вишлисты: `tests/stage4.mjs`
+
+Plain Playwright-скрипт (без `@playwright/test`): WebKit, `devices['iPhone 13']` (390×844), `serviceWorkers: 'block'`, два браузерных контекста одновременно (A и B).
+
+Что проверяет: логин и сессия после «перезапуска», добавление/редактирование/удаление желания с фото (сжатие, Storage-путь и размер), Realtime A→B, скрытая бронь (DOM-снимки карточки, перехват HTTP-ответов и Realtime-кадров, прямой REST), запрет правки чужих желаний, негатив (валидация, офлайн), состояния пусто/загрузка/ошибка, usability (тап-зоны ≥ 44, поля ≥ 16 px, горизонтальный скролл, латиница, `pageerror`).
+
+Скрипт сам чистит желания и фото обоих тест-пользователей до и после прогона (через API под их токенами).
+
+### Подготовка
+
+1. Тест-пользователи A и B в QA-проекте (подтверждённый email, `display_name` в `raw_user_meta_data`).
+2. Сборка против QA и preview:
+   ```sh
+   set -a; source .env.qa.local; set +a
+   VITE_SUPABASE_URL=$QA_SUPABASE_URL VITE_SUPABASE_ANON_KEY=$QA_SUPABASE_ANON_KEY npx vite build --outDir <tmp>/dist-qa
+   npx vite preview --outDir <tmp>/dist-qa --port 4174
+   ```
+   Проверить, что в бандле QA-ref, а не боевой: `grep -rl <qa-ref> <tmp>/dist-qa`.
+3. Фикстуры (`FIXTURES_DIR`): `photo1-4000x3000.jpg`, `photo2-3000x4000.jpg` — любые большие JPEG (генерировались через `sharp`).
+4. Playwright с WebKit: `npm i playwright && npx playwright install webkit` в отдельной папке → `PLAYWRIGHT_DIR`.
+
+### Переменные окружения (не коммитить!)
+
+| Переменная | Что |
+|---|---|
+| `QA_SUPABASE_URL`, `QA_SUPABASE_ANON_KEY` | QA-проект (из `.env.qa.local`) |
+| `QA_USER_A_EMAIL`, `QA_USER_A_PASSWORD` | пользователь A («Бекзат-QA») |
+| `QA_USER_B_EMAIL`, `QA_USER_B_PASSWORD` | пользователь B («Анель-QA») |
+| `FIXTURES_DIR` | папка с JPEG-фикстурами |
+| `PLAYWRIGHT_DIR` | папка, где установлен `playwright` |
+| `BASE_URL` | по умолчанию `http://localhost:4174/cowishly/` |
+| `SHOTS_DIR` | по умолчанию `qa/screenshots/stage4` (в `.gitignore`) |
+| `QA_PROJECT_REF` | ref QA-проекта для read-only SQL-проверок через `supabase db query --remote=<ref> --read-only` (если CLI нет — проверка идёт через Storage API) |
+
+### Запуск
+
+```sh
+set -a; source .env.qa.local; source <путь-к-кредам-тест-юзеров>.env; set +a
+PLAYWRIGHT_DIR=<pw> FIXTURES_DIR=<fx> node tests/stage4.mjs
+```
+
+Итог печатается в консоль (`PASS/FAIL [id] …`, «ИТОГО: N PASS / M FAIL»), подробности — в `qa/screenshots/stage4/results.json`, скриншоты — там же.

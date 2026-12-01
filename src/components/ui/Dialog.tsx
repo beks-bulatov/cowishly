@@ -46,7 +46,7 @@ export function Dialog({
   if (!open) return null
   return (
     <>
-      <div className="scrim" onClick={loading ? undefined : onCancel} aria-hidden="true" />
+      <div className="scrim scrim--dialog" onClick={loading ? undefined : onCancel} aria-hidden="true" />
       <div className="dialog-wrap">
         <div className="dialog" role="alertdialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={textId}>
           <div className="dialog__icon">

@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Текущий этап
-**Этап 4: Вишлисты** (в работе: frontend-dev)
+**Этап 4: Вишлисты**: задеплоено, гейт, ждём «ок»
 
 ## Этапы
 | # | Этап | Статус |
@@ -24,6 +24,8 @@
 - 2026-12-01: Этап 2: 4 миграции применены к Supabase `cowishly` (ref jfksqmrcjtcyoexxrydd, Frankfurt). Тест доступа `supabase/tests/rls_test.sql` на удалённой БД: 76 PASS / 0 FAIL, база после теста пустая. Security и performance advisors: 0 замечаний. `.env.local` создан (URL + publishable key), `.env.example` в репо.
 
 - 2026-12-01: Этап 3: каркас (Vite 8, React 19, TS 6, Tailwind 4, vite-plugin-pwa, react-router 8, supabase-js), вход/регистрация, таб-бар, профиль с выходом, PWA-иконки, workflow деплоя. build/tsc/lint чистые. Reviewer: «Деплой разрешён». Репо https://github.com/beks-bulatov/cowishly (public), Pages через Actions, Variables заданы.
+
+- 2026-12-01: Этап 4: вишлисты (CRUD, фото со сжатием, signed URLs, бронь, realtime). Reviewer: деплой разрешён (3 мелочи исправлены). QA на cowishly-qa: 61/61 после исправления 3 из 4 P2 (отчёт `qa/report-stage-4.md`). Открыт BUG-4-03 (P2, тост перекрывает форму офлайн).
 
 ## Заметки для Этапа 3 (frontend-dev)
 - В `.update()` передавать только разрешённые колонки (UPDATE выдан по колонкам), иначе 42501.
@@ -53,3 +55,4 @@
 - 2026-12-01: Этап 2 принят («ок»). Подтверждение email в Supabase выключено, Site URL задан.
 - 2026-12-01: Этап 3 принят («ок»). Бекзат установил PWA и зарегистрировался. Анель ещё не зарегистрирована. Регистрацию закрыть после неё.
 - 2026-12-01: решено тестировать на отдельном проекте cowishly-qa. Создан, 4 миграции применены, RLS-тест 76/76.
+- ВАЖНО для CLI: `supabase/.temp` привязан к БОЕВОМУ проекту. Для QA всегда указывать `--remote=wqjcahphodnthvrlptyt`.

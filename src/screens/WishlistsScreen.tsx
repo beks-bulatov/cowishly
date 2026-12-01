@@ -1,17 +1,44 @@
-import { useState } from 'react'
-import { EmptyState } from '../components/ui/EmptyState'
+import { useSearchParams } from 'react-router'
+import { useAuth } from '../auth/useAuth'
+import { ErrorState } from '../components/ui/ErrorState'
 import { LargeHeader } from '../components/ui/LargeHeader'
 import { Segment } from '../components/ui/Segment'
+import { MyWishlist } from '../features/wishlist/MyWishlist'
+import { PartnerWishlist } from '../features/wishlist/PartnerWishlist'
+import { WishSkeleton } from '../features/wishlist/WishCard'
 import { partnerLabel, useProfiles } from '../profiles/useProfiles'
 
 type Whose = 'mine' | 'partner'
 
-// Этап 3: только каркас и пустые состояния. Список, загрузка/ошибка, FAB и форма — Этап 4.
+/** Вишлисты: «Мой / {партнёр}». Выбор хранится в адресе: #/wishlists?who=partner. */
 export function WishlistsScreen() {
+  const { user } = useAuth()
   const profiles = useProfiles()
   const { me, partner, status } = profiles
-  const [whose, setWhose] = useState<Whose>('mine')
+  const [params, setParams] = useSearchParams()
+
+  const wantsPartner = params.get('who') === 'partner'
+  const noPartner = status === 'ready' && !partner
+  const whose: Whose = wantsPartner && !noPartner ? 'partner' : 'mine'
+
+  const select = (v: Whose) => {
+    if (v === whose) return
+    setParams(v === 'partner' ? { who: 'partner' } : {}, { replace: true })
+  }
+
   const partnerName = status === 'loading' ? '…' : partnerLabel(profiles)
+
+  let content
+  if (whose === 'mine') {
+    content = user ? <MyWishlist uid={user.id} myName={me?.display_name ?? null} partnerName={partner?.display_name ?? null} /> : null
+  } else if (status === 'loading') {
+    content = <WishSkeleton />
+  } else if (status === 'error' || !partner) {
+    content = <ErrorState onRetry={profiles.reload} />
+  } else {
+    // key: при смене партнёра (теоретически) — новая подписка и новый набор броней.
+    content = <PartnerWishlist key={partner.id} partnerId={partner.id} partnerName={partner.display_name} />
+  }
 
   return (
     <>
@@ -19,35 +46,14 @@ export function WishlistsScreen() {
       <Segment<Whose>
         label="Чей список"
         value={whose}
-        onChange={setWhose}
+        onChange={select}
         options={[
           { value: 'mine', label: 'Мой' },
-          { value: 'partner', label: partnerName },
+          { value: 'partner', label: partnerName, disabled: noPartner },
         ]}
       />
-      {whose === 'mine' ? (
-        <EmptyState
-          icon="gift"
-          title="Здесь пока пусто"
-          text={
-            partner && me
-              ? `Добавьте первое желание — ${partner.display_name} увидит его у себя во вкладке «${me.display_name}».`
-              : 'Добавьте первое желание — партнёр увидит его у себя.'
-          }
-        />
-      ) : partner ? (
-        <EmptyState
-          icon="gift"
-          title="Желаний пока нет"
-          text={`Когда ${partner.display_name} добавит желания, они сразу отобразятся здесь — обновлять не нужно.`}
-        />
-      ) : (
-        <EmptyState
-          icon="user"
-          title="Партнёр ещё не с нами"
-          text="Когда второй человек зарегистрируется, его желания появятся здесь."
-        />
-      )}
+      {noPartner && <p className="segment-hint">Партнёр ещё не зарегистрировался</p>}
+      {content}
     </>
   )
 }
