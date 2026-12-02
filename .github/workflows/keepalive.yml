@@ -47,3 +47,16 @@ jobs:
             exit 1
           fi
           echo "Supabase ответил: ${body}"
+
+  # GitHub отключает расписание после 60 дней без активности в репозитории.
+  # Повторное «включение» workflow через API сбрасывает этот счётчик — без пустых коммитов.
+  stay-enabled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"
