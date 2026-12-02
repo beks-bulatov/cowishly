@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
@@ -22,12 +22,17 @@ type Editing = { item: BucketItem | null; key: number } | null
 export function TogetherScreen() {
   const profiles = useProfiles()
   const { me, partner, toneOf, byId } = profiles
-  const { status, items, reload, upsertLocal, removeLocal } = useBucket()
+  const { status, items, reload, upsertLocal, patchLocal, removeLocal } = useBucket()
   const toast = useToast()
   const [params, setParams] = useSearchParams()
   const tab: BucketStatus = params.get('tab') === 'done' ? 'done' : 'want'
   const [editing, setEditing] = useState<Editing>(null)
   const [pending, setPending] = useState<ReadonlySet<string>>(() => new Set())
+  // Актуальный pending для колбэков, созданных раньше (например, «Отменить» в тосте).
+  const pendingRef = useRef(pending)
+  useEffect(() => {
+    pendingRef.current = pending
+  }, [pending])
 
   const byStatus = useMemo(() => {
     const m: Record<BucketStatus, BucketItem[]> = { want: [], done: [] }
@@ -56,21 +61,22 @@ export function TogetherScreen() {
   const changeStatus = useCallback(
     async (item: BucketItem, next: BucketStatus): Promise<BucketItem | null> => {
       setItemPending(item.id, true)
-      upsertLocal({ ...item, status: next, done_at: next === 'done' ? new Date().toISOString() : null })
+      patchLocal(item.id, { status: next, done_at: next === 'done' ? new Date().toISOString() : null })
       try {
         const saved = await setBucketStatus(item.id, next)
         upsertLocal(saved)
         return saved
       } catch (e) {
         console.error('[Cowishly] bucket status:', e)
-        upsertLocal(item)
+        // Откатываем только статус — остальные поля могли обновиться у партнёра через Realtime.
+        patchLocal(item.id, { status: item.status, done_at: item.done_at })
         toast({ icon: 'alert', text: isNetworkError(e) ? 'Нет связи. Статус не изменился.' : 'Не удалось изменить. Попробуйте ещё раз.' })
         return null
       } finally {
         setItemPending(item.id, false)
       }
     },
-    [setItemPending, upsertLocal, toast],
+    [setItemPending, upsertLocal, patchLocal, toast],
   )
 
   const onToggle = useCallback(
@@ -84,7 +90,10 @@ export function TogetherScreen() {
         text: next === 'done' ? `Отмечено: ${item.title}` : `Вернули в «Хотим»: ${item.title}`,
         icon: next === 'done' ? 'check-circle' : 'refresh',
         actionText: 'Отменить',
-        onAction: () => void changeStatus(saved, prev),
+        onAction: () => {
+          if (pendingRef.current.has(saved.id)) return
+          void changeStatus(saved, prev)
+        },
       })
     },
     [pending, changeStatus, toast],

@@ -18,6 +18,8 @@ export type BucketState = {
   items: BucketItem[]
   reload: () => void
   upsertLocal: (b: BucketItem) => void
+  /** Поменять отдельные поля поверх актуальной строки (не затирая свежие Realtime-правки). */
+  patchLocal: (id: string, patch: Partial<BucketItem>) => void
   removeLocal: (id: string) => void
 }
 
@@ -40,6 +42,14 @@ export function useBucket(): BucketState {
     onChange,
   })
   const upsertLocal = useCallback((b: BucketItem) => setData((list) => upsertBucket(list, b)), [setData])
+  const patchLocal = useCallback(
+    (id: string, patch: Partial<BucketItem>) =>
+      setData((list) => {
+        const cur = list.find((b) => b.id === id)
+        return cur ? upsertBucket(list, { ...cur, ...patch }) : list
+      }),
+    [setData],
+  )
   const removeLocal = useCallback((id: string) => setData((list) => list.filter((b) => b.id !== id)), [setData])
-  return { status, items: data, reload, upsertLocal, removeLocal }
+  return { status, items: data, reload, upsertLocal, patchLocal, removeLocal }
 }

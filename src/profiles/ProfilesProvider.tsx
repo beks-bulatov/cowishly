@@ -30,6 +30,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
         .from('profiles')
         .select(COLUMNS)
         .order('created_at', { ascending: true })
+        .order('id', { ascending: true })
       if (!active) return
       if (error) {
         console.error('[Cowishly] profiles:', error.message)
